@@ -5,6 +5,7 @@ package cmd
 import (
 	"encoding/json"
 	"fmt"
+	"html"
 	"os"
 	"path/filepath"
 	"sort"
@@ -31,11 +32,22 @@ type Schema struct {
 type NavPage struct {
 	Title    string   `yaml:"title"`
 	Filename string   `yaml:"filename"`
+	Layer    int      `yaml:"layer"`
 	Schemas  []string `yaml:"schemas"`
 }
 
 type NavConfig struct {
 	Pages []NavPage `yaml:"pages"`
+}
+
+// layerModelChapters maps a page's model layer to its chapter page under /model/.
+var layerModelChapters = map[int]string{
+	1: "05.1-Layer-1",
+	2: "05.2-Layer-2",
+	3: "05.3-Layer-3",
+	5: "07.2-Layer-5",
+	6: "07.3-Layer-6",
+	7: "07.4-Layer-7",
 }
 
 var openAPI2MDCmd = &cobra.Command{
@@ -139,6 +151,146 @@ func slugify(s string) string {
 	return result.String()
 }
 
+// collectRefs walks raw OpenAPI schema data and records every $ref target.
+func collectRefs(node interface{}, out map[string]bool) {
+	switch v := node.(type) {
+	case map[string]interface{}:
+		for key, val := range v {
+			if key == "$ref" {
+				if s, ok := val.(string); ok {
+					out[strings.TrimPrefix(s, "#/components/schemas/")] = true
+				}
+				continue
+			}
+			collectRefs(val, out)
+		}
+	case []interface{}:
+		for _, item := range v {
+			collectRefs(item, out)
+		}
+	}
+}
+
+// hasInlineMetadata reports whether a schema has a `metadata` property that
+// lost its $ref: CUE embedding (`#Metadata & {type: ...}`) flattens the
+// artifact types' metadata field into an inline object in the OpenAPI
+// projection, so the reference to Metadata has to be recovered by name.
+func hasInlineMetadata(schemaData interface{}) bool {
+	m, ok := schemaData.(map[string]interface{})
+	if !ok {
+		return false
+	}
+	props, ok := m["properties"].(map[string]interface{})
+	if !ok {
+		return false
+	}
+	meta, ok := props["metadata"].(map[string]interface{})
+	if !ok {
+		return false
+	}
+	_, hasRef := meta["$ref"]
+	return !hasRef
+}
+
+// buildReferencedBy inverts the $ref graph: for each schema, which other
+// schemas reference it.
+func buildReferencedBy(spec OpenAPISpec) map[string][]string {
+	names := make([]string, 0, len(spec.Components.Schemas))
+	for name := range spec.Components.Schemas {
+		names = append(names, name)
+	}
+	sort.Strings(names)
+
+	refBy := make(map[string][]string)
+	for _, name := range names {
+		if strings.HasPrefix(name, "_") {
+			continue
+		}
+		refs := make(map[string]bool)
+		collectRefs(spec.Components.Schemas[name], refs)
+		if hasInlineMetadata(spec.Components.Schemas[name]) {
+			refs["Metadata"] = true
+		}
+		for ref := range refs {
+			if ref != name {
+				refBy[ref] = append(refBy[ref], name)
+			}
+		}
+	}
+	return refBy
+}
+
+// typeChip renders a schema name as a chip, linked when its page is known.
+func typeChip(name string, schemaToFile map[string]string) string {
+	if file, ok := schemaToFile[name]; ok {
+		return fmt.Sprintf("<a class=\"type-chip\" href=\"%s#%s\">%s</a>", file, strings.ToLower(name), name)
+	}
+	return fmt.Sprintf("<span class=\"type-chip\">%s</span>", name)
+}
+
+// referencedByStrip renders the "Referenced by" parent cross-links for a schema.
+func referencedByStrip(name string, referencedBy map[string][]string, schemaToFile map[string]string) string {
+	parents := referencedBy[name]
+	if len(parents) == 0 {
+		return ""
+	}
+	chips := make([]string, 0, len(parents))
+	for _, p := range parents {
+		chips = append(chips, typeChip(p, schemaToFile))
+	}
+	return fmt.Sprintf("<p class=\"schema-refs\"><span class=\"schema-refs-label\">Referenced by</span> %s</p>\n\n", strings.Join(chips, "\n"))
+}
+
+// pageHead renders the header block for a nav page: a layer badge linking
+// back to the model chapter, and jump chips for the types on the page.
+func pageHead(page NavPage) string {
+	var parts []string
+	if chapter, ok := layerModelChapters[page.Layer]; ok {
+		parts = append(parts, fmt.Sprintf("<a class=\"layer-badge\" href=\"../model/%s.html\">Layer %d</a>", chapter, page.Layer))
+	}
+	if len(page.Schemas) > 1 {
+		chips := make([]string, 0, len(page.Schemas))
+		for _, name := range page.Schemas {
+			chips = append(chips, fmt.Sprintf("<a class=\"type-chip\" href=\"#%s\">%s</a>", strings.ToLower(name), name))
+		}
+		parts = append(parts, fmt.Sprintf("<nav class=\"type-chips\" aria-label=\"Types on this page\">\n%s\n</nav>", strings.Join(chips, "\n")))
+	}
+	if len(parts) == 0 {
+		return ""
+	}
+	return fmt.Sprintf("<div class=\"schema-page-head\">\n%s\n</div>\n\n", strings.Join(parts, "\n"))
+}
+
+// writeTypeIndex emits an HTML fragment listing every type grouped by page,
+// for injection into the schema section's index page.
+func writeTypeIndex(nav *NavConfig, outputDir string) error {
+	var buf strings.Builder
+	buf.WriteString("<div class=\"type-index\">\n")
+	for _, page := range nav.Pages {
+		filename := page.Filename
+		if filename == "" {
+			filename = slugify(page.Title)
+		}
+		buf.WriteString("<section class=\"type-index-group\">\n")
+		buf.WriteString(fmt.Sprintf("<h3><a href=\"%s.html\">%s</a>", filename, html.EscapeString(page.Title)))
+		if _, ok := layerModelChapters[page.Layer]; ok {
+			buf.WriteString(fmt.Sprintf(" <span class=\"layer-badge\">Layer %d</span>", page.Layer))
+		}
+		buf.WriteString("</h3>\n<p class=\"type-chips\">\n")
+		for _, name := range page.Schemas {
+			buf.WriteString(fmt.Sprintf("<a class=\"type-chip\" href=\"%s.html#%s\">%s</a>\n", filename, strings.ToLower(name), name))
+		}
+		buf.WriteString("</p>\n</section>\n")
+	}
+	buf.WriteString("</div>\n")
+
+	outPath := filepath.Join(outputDir, "typeindex.md")
+	if err := os.WriteFile(outPath, []byte(buf.String()), 0644); err != nil {
+		return fmt.Errorf("write %s: %w", outPath, err)
+	}
+	return nil
+}
+
 func convertFromNav(inputFile, outputDir, navPath string) error {
 	// Load OpenAPI spec
 	data, err := os.ReadFile(inputFile)
@@ -172,9 +324,30 @@ func convertFromNav(inputFile, outputDir, navPath string) error {
 		}
 	}
 
+	// Every schema in the spec must be assigned to a page: without this
+	// check, newly released types silently vanish from the docs.
+	var uncovered []string
+	for name := range spec.Components.Schemas {
+		// Underscore-prefixed schemas are CUE-internal validation
+		// constructs (e.g. _MappingStrict), not documented types.
+		if strings.HasPrefix(name, "_") {
+			continue
+		}
+		if _, ok := schemaToFile[name]; !ok {
+			uncovered = append(uncovered, name)
+		}
+	}
+	if len(uncovered) > 0 {
+		sort.Strings(uncovered)
+		return fmt.Errorf("spec schemas missing from %s: %s (add each to a page so it appears in the docs)",
+			navPath, strings.Join(uncovered, ", "))
+	}
+
+	referencedBy := buildReferencedBy(spec)
+
 	// For each page in nav
 	for _, page := range nav.Pages {
-		var buf strings.Builder
+		var sections []string
 
 		// For each schema name listed in the page's schemas array
 		for _, schemaName := range page.Schemas {
@@ -189,11 +362,11 @@ func convertFromNav(inputFile, outputDir, navPath string) error {
 				return fmt.Errorf("failed to resolve schema %q: %w", schemaName, err)
 			}
 
-			// Use isAlias() to determine schema type
+			refStrip := referencedByStrip(schemaName, referencedBy, schemaToFile)
 			if isAlias(schema) {
-				buf.WriteString(generateAliasBlock(schemaName, schema, false))
+				sections = append(sections, generateAliasBlock(schemaName, schema, false, refStrip))
 			} else {
-				buf.WriteString(generateRootSection(schemaName, schema, spec, schemaToFile))
+				sections = append(sections, generateRootSection(schemaName, schema, spec, schemaToFile, refStrip))
 			}
 		}
 
@@ -203,14 +376,16 @@ func convertFromNav(inputFile, outputDir, navPath string) error {
 			filename = slugify(page.Title)
 		}
 
+		content := pageHead(page) + strings.Join(sections, "---\n\n")
+
 		// Write page buffer to {filename}.md
 		outPath := filepath.Join(outputDir, filename+".md")
-		if err := os.WriteFile(outPath, []byte(buf.String()), 0644); err != nil {
+		if err := os.WriteFile(outPath, []byte(content), 0644); err != nil {
 			return fmt.Errorf("write %s: %w", outPath, err)
 		}
 	}
 
-	return nil
+	return writeTypeIndex(nav, outputDir)
 }
 
 func convertPerFile(inputFile, outputDir, manifestPath string) error {
@@ -240,6 +415,7 @@ func convertPerFile(inputFile, outputDir, manifestPath string) error {
 
 	// Empty map since we don't have nav file info in this mode
 	schemaToFile := make(map[string]string)
+	referencedBy := buildReferencedBy(spec)
 
 	for _, cueFile := range fileOrder {
 		schemaNames := manifest[cueFile]
@@ -248,7 +424,7 @@ func convertPerFile(inputFile, outputDir, manifestPath string) error {
 		}
 		base := strings.TrimSuffix(cueFile, ".cue")
 
-		var buf strings.Builder
+		var sections []string
 
 		for _, name := range schemaNames {
 			_, ok := spec.Components.Schemas[name]
@@ -259,15 +435,16 @@ func convertPerFile(inputFile, outputDir, manifestPath string) error {
 			if err != nil {
 				return fmt.Errorf("failed to resolve schema %q: %w", name, err)
 			}
+			refStrip := referencedByStrip(name, referencedBy, schemaToFile)
 			if isAlias(schema) {
-				buf.WriteString(generateAliasBlock(name, schema, false))
+				sections = append(sections, generateAliasBlock(name, schema, false, refStrip))
 			} else {
-				buf.WriteString(generateRootSection(name, schema, spec, schemaToFile))
+				sections = append(sections, generateRootSection(name, schema, spec, schemaToFile, refStrip))
 			}
 		}
 
 		outPath := filepath.Join(outputDir, base+".md")
-		if err := os.WriteFile(outPath, []byte(buf.String()), 0644); err != nil {
+		if err := os.WriteFile(outPath, []byte(strings.Join(sections, "---\n\n")), 0644); err != nil {
 			return fmt.Errorf("write %s: %w", outPath, err)
 		}
 	}
@@ -275,16 +452,20 @@ func convertPerFile(inputFile, outputDir, manifestPath string) error {
 	return nil
 }
 
-func generateAliasBlock(name string, schema Schema, subheading bool) string {
+func generateAliasBlock(name string, schema Schema, subheading bool, refStrip string) string {
 	var buf strings.Builder
 	level := "##"
 	if subheading {
 		level = "###"
 	}
 	buf.WriteString(fmt.Sprintf("%s `%s`\n\n", level, name))
+	if status := getSchemaStatus(schema); status != "" {
+		buf.WriteString(formatStatusBadge(status) + "\n\n")
+	}
 	if description := stripCUEProjectionNotes(schema.Description); description != "" {
 		buf.WriteString(description + "\n\n")
 	}
+	buf.WriteString(refStrip)
 	buf.WriteString(fmt.Sprintf("- **Type**: `%s`\n", schema.Type))
 	if schema.Format != "" {
 		buf.WriteString(fmt.Sprintf("- **Format**: `%s`\n", schema.Format))
@@ -292,7 +473,7 @@ func generateAliasBlock(name string, schema Schema, subheading bool) string {
 	if schema.Pattern != "" {
 		buf.WriteString(fmt.Sprintf("- **Value**: `%s`\n", schema.Pattern))
 	}
-	buf.WriteString("\n---\n\n")
+	buf.WriteString("\n")
 	return buf.String()
 }
 
@@ -358,6 +539,7 @@ func convertOpenAPIToMarkdown(inputFile, outputDir string, roots []string) error
 	var buf strings.Builder
 	// Empty map since we don't have nav file info in this mode
 	schemaToFile := make(map[string]string)
+	referencedBy := buildReferencedBy(spec)
 
 	// H1 and optional intro
 	buf.WriteString(fmt.Sprintf("# %s _(%s)_\n\n", title, version))
@@ -374,7 +556,7 @@ func convertOpenAPIToMarkdown(inputFile, outputDir string, roots []string) error
 	// One major section per root
 	for _, name := range roots {
 		schema := rootSchemas[name]
-		buf.WriteString(generateRootSection(name, schema, spec, schemaToFile))
+		buf.WriteString(generateRootSection(name, schema, spec, schemaToFile, referencedByStrip(name, referencedBy, schemaToFile)))
 	}
 
 	// Aliases section
@@ -387,7 +569,7 @@ func convertOpenAPIToMarkdown(inputFile, outputDir string, roots []string) error
 			if err != nil {
 				continue
 			}
-			buf.WriteString(generateAliasBlock(name, schema, true))
+			buf.WriteString(generateAliasBlock(name, schema, true, referencedByStrip(name, referencedBy, schemaToFile)))
 		}
 	}
 
@@ -540,44 +722,6 @@ func formatStatusBadge(status string) string {
 	}
 }
 
-// formatFieldInline formats a field's information and returns (fieldLine, description)
-// fieldLine format: `field` **type** _Required_ or `field` **type**
-// description is returned separately
-func formatFieldInline(fieldName string, fieldSchema Schema, spec OpenAPISpec, prefix string, isRequired bool, schemaToFile map[string]string) (string, string) {
-	// Field name with full path
-	fieldPath := fieldName
-	if prefix != "" {
-		fieldPath = prefix + "." + fieldName
-	}
-
-	// Type
-	typeStr := formatFieldType(fieldSchema, spec, schemaToFile)
-
-	// Build field line: `field` **type** _Required_ or `field` **type**
-	var fieldLineParts []string
-	fieldLineParts = append(fieldLineParts, fmt.Sprintf("`%s`", fieldPath))
-	if typeStr != "" {
-		fieldLineParts = append(fieldLineParts, fmt.Sprintf("**%s**", typeStr))
-	}
-	if isRequired {
-		fieldLineParts = append(fieldLineParts, "_Required_")
-	}
-	fieldLine := strings.Join(fieldLineParts, " ")
-
-	// Description
-	description := fieldSchema.Description
-	if fieldSchema.Ref != "" {
-		refSchema, err := resolveSchemaRef(fieldSchema.Ref, spec)
-		if err == nil {
-			if description == "" {
-				description = refSchema.Description
-			}
-		}
-	}
-
-	return fieldLine, stripCUEProjectionNotes(description)
-}
-
 func stripCUEProjectionNotes(description string) string {
 	const marker = "(Enforced by the CUE schema; not by this OpenAPI projection.)"
 	return strings.TrimSpace(strings.ReplaceAll(description, marker, ""))
@@ -642,18 +786,13 @@ func formatFieldType(fieldSchema Schema, spec OpenAPISpec, schemaToFile map[stri
 	return ""
 }
 
-// formatFieldWithNested formats a field inline (nested expansion disabled).
-func formatFieldWithNested(fieldName string, fieldSchema Schema, spec OpenAPISpec, isRequired bool, schemaToFile map[string]string) string {
-	var buf strings.Builder
-	fieldLine, description := formatFieldInline(fieldName, fieldSchema, spec, "", isRequired, schemaToFile)
-	buf.WriteString(fieldLine + "\n\n")
-	if description != "" {
-		buf.WriteString(description + "\n")
-	}
-	return buf.String()
+// tableCell sanitizes text for use inside a one-line markdown table cell.
+func tableCell(s string) string {
+	s = strings.ReplaceAll(s, "\n", " ")
+	return strings.ReplaceAll(s, "|", "\\|")
 }
 
-func generateRootSection(rootName string, schema Schema, spec OpenAPISpec, schemaToFile map[string]string) string {
+func generateRootSection(rootName string, schema Schema, spec OpenAPISpec, schemaToFile map[string]string, refStrip string) string {
 	var buf strings.Builder
 
 	buf.WriteString(fmt.Sprintf("## `%s`\n\n", rootName))
@@ -663,6 +802,7 @@ func generateRootSection(rootName string, schema Schema, spec OpenAPISpec, schem
 	if description := stripCUEProjectionNotes(schema.Description); description != "" {
 		buf.WriteString(description + "\n\n")
 	}
+	buf.WriteString(refStrip)
 
 	if schema.Properties != nil {
 		propNames := make([]string, 0, len(schema.Properties))
@@ -681,6 +821,11 @@ func generateRootSection(rootName string, schema Schema, spec OpenAPISpec, schem
 		var fields []fieldInfo
 
 		for _, propName := range propNames {
+			// Underscore-prefixed properties are CUE-internal validation
+			// constraints (e.g. _uniqueTermIds), not document fields.
+			if strings.HasPrefix(propName, "_") {
+				continue
+			}
 			isRequired := false
 			for _, req := range schema.Required {
 				if req == propName {
@@ -724,10 +869,43 @@ func generateRootSection(rootName string, schema Schema, spec OpenAPISpec, schem
 			return fields[i].name < fields[j].name
 		})
 
-		// Output all fields
+		if len(fields) > 0 {
+			buf.WriteString("| Field | Type | Description |\n")
+			buf.WriteString("|:------|:-----|:------------|\n")
+		}
+
 		for _, field := range fields {
-			buf.WriteString(formatFieldWithNested(field.name, field.schema, spec, field.required, schemaToFile))
-			buf.WriteString("\n")
+			typeStr := formatFieldType(field.schema, spec, schemaToFile)
+			description := field.schema.Description
+			if field.schema.Ref != "" && description == "" {
+				if refSchema, err := resolveSchemaRef(field.schema.Ref, spec); err == nil {
+					description = refSchema.Description
+				}
+			}
+
+			// CUE embedding flattens each artifact's metadata field into an
+			// inline object; restore the link to Metadata by name.
+			if field.name == "metadata" && field.schema.Ref == "" && field.schema.Type == "object" {
+				if filename, exists := schemaToFile["Metadata"]; exists {
+					typeStr = fmt.Sprintf("[Metadata](%s#metadata)", filename)
+				} else {
+					typeStr = "Metadata"
+				}
+				if description == "" {
+					if metaSchema, err := resolveSchemaRef("#/components/schemas/Metadata", spec); err == nil {
+						description = metaSchema.Description
+					}
+				}
+			}
+
+			nameCell := fmt.Sprintf("`%s`", field.name)
+			if field.required {
+				nameCell += " <span class=\"req\">required</span>"
+			}
+			buf.WriteString(fmt.Sprintf("| %s | %s | %s |\n", nameCell, tableCell(typeStr), tableCell(stripCUEProjectionNotes(description))))
+		}
+		if len(fields) > 0 {
+			buf.WriteString("{: .schema-fields}\n\n")
 		}
 	}
 

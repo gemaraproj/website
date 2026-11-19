@@ -63,7 +63,7 @@ func TestGenerateRootSectionPreservesWrappedDescription(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	output := generateRootSection("Wrapped", schema, spec, map[string]string{})
+	output := generateRootSection("Wrapped", schema, spec, map[string]string{}, "")
 	if strings.Count(output, "`metadata`") != 1 {
 		t.Fatalf("metadata rendered more than once:\n%s", output)
 	}
@@ -82,7 +82,7 @@ func TestResolveSchemaCompositionPreservesXStatus(t *testing.T) {
 		t.Fatalf("x-status = %q, want experimental", schema.XStatus)
 	}
 
-	output := generateRootSection("StatusDerived", schema, spec, map[string]string{})
+	output := generateRootSection("StatusDerived", schema, spec, map[string]string{}, "")
 	if !strings.Contains(output, "badge-experimental") {
 		t.Fatalf("status badge missing from generated output:\n%s", output)
 	}
@@ -127,7 +127,7 @@ func TestFormatFieldTypeResolvesItemsAllOf(t *testing.T) {
 		t.Fatal("resolved items lost inline property extra")
 	}
 
-	output := generateRootSection("ItemsAllOfArray", schema, spec, map[string]string{})
+	output := generateRootSection("ItemsAllOfArray", schema, spec, map[string]string{}, "")
 	if !strings.Contains(output, "array[ItemTarget]") {
 		t.Fatalf("resolved item type missing from generated output:\n%s", output)
 	}
@@ -146,7 +146,7 @@ func TestStripCUEProjectionNotes(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	output := generateRootSection("CUENoteSchema", schema, spec, map[string]string{})
+	output := generateRootSection("CUENoteSchema", schema, spec, map[string]string{}, "")
 	if strings.Contains(output, "Enforced by the CUE schema") {
 		t.Fatalf("CUE projection note leaked into generated output:\n%s", output)
 	}
@@ -162,11 +162,11 @@ func TestPropertyAllOfPreservesRef(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	output := generateRootSection("PropRefAllOf", schema, spec, map[string]string{})
-	if !strings.Contains(output, "**RefTarget**") {
-		t.Fatalf("property allOf $ref lost — expected **RefTarget** in output:\n%s", output)
+	output := generateRootSection("PropRefAllOf", schema, spec, map[string]string{}, "")
+	if !strings.Contains(output, "| RefTarget |") {
+		t.Fatalf("property allOf $ref lost — expected RefTarget type cell in output:\n%s", output)
 	}
-	if strings.Contains(output, "**object**") {
+	if strings.Contains(output, "| object |") {
 		t.Fatalf("property allOf rendered as bare object instead of linked type:\n%s", output)
 	}
 	if !strings.Contains(output, "log maps to the entry") {

@@ -1345,6 +1345,172 @@ a[href^="http"]:not([href*="gemara"]):not([href*="openssf"]):not(.social-media-l
 }
 
 /* ============================================
+   Schema Reference (type chips, cross-links, type index)
+   ============================================ */
+
+/* A type chip is a schema name rendered in code voice: the one recurring
+   visual element of the schema reference, used for on-page jump lists,
+   "Referenced by" cross-links, and the type index. */
+.type-chip {
+  display: inline-block;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, "Monaco", monospace;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  padding: 0.1rem 0.55rem;
+  background: rgba(114, 83, 237, 0.07);
+  border: 1px solid rgba(114, 83, 237, 0.28) !important;
+  border-radius: var(--radius-super);
+  color: var(--openssf-purple-dark);
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+
+  &:visited {
+    color: var(--openssf-purple-dark);
+  }
+
+  &:hover {
+    background: var(--openssf-purple);
+    border-color: var(--openssf-purple) !important;
+    color: #ffffff;
+  }
+}
+
+[data-theme="dark"] .type-chip {
+  background: rgba(167, 139, 250, 0.12);
+  border-color: rgba(167, 139, 250, 0.35) !important;
+  color: var(--openssf-purple);
+
+  &:visited {
+    color: var(--openssf-purple);
+  }
+
+  &:hover {
+    background: var(--openssf-purple-light);
+    border-color: var(--openssf-purple-light) !important;
+    color: #ffffff;
+  }
+}
+
+.type-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+/* Header block on each generated schema page: layer badge linking back to
+   the model chapter, plus jump chips for the types defined on the page. */
+.schema-page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding-bottom: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+  border-bottom: 2px solid var(--color-border-light);
+
+  .layer-badge {
+    float: none;
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+
+  a.layer-badge:hover {
+    border-color: var(--openssf-purple);
+  }
+}
+
+/* "Referenced by" strip under each schema heading. */
+.schema-refs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin-bottom: var(--spacing-lg);
+}
+
+.schema-refs-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-tertiary);
+  margin-right: var(--spacing-xs);
+}
+
+/* Required-field tag inside field tables. */
+table .req {
+  display: inline-block;
+  font-family: "IBMPlexSans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0 0.35rem;
+  margin-left: var(--spacing-xs);
+  border-radius: var(--radius-sm);
+  background: rgba(69, 32, 140, 0.12);
+  border: 1px solid rgba(69, 32, 140, 0.25);
+  color: var(--openssf-purple-dark);
+  white-space: nowrap;
+}
+
+[data-theme="dark"] table .req {
+  background: rgba(167, 139, 250, 0.15);
+  border-color: rgba(167, 139, 250, 0.3);
+  color: var(--openssf-purple);
+}
+
+/* Field tables: keep field and type columns tight so descriptions get room. */
+table.schema-fields td:first-child,
+table.schema-fields td:nth-child(2) {
+  white-space: nowrap;
+}
+
+table.schema-fields th:last-child,
+table.schema-fields td:last-child {
+  min-width: 0;
+  white-space: normal;
+  width: 100%;
+}
+
+/* Type index on the schema landing page: every type grouped by page. */
+.type-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--spacing-md);
+  margin: var(--spacing-xl) 0;
+}
+
+.type-index-group {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md) var(--spacing-lg);
+
+  h3 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+    font-size: 1.05rem;
+    margin: 0 0 var(--spacing-sm) 0;
+
+    .layer-badge {
+      float: none;
+      margin-bottom: 0;
+      flex-shrink: 0;
+    }
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .type-index {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================
    Component Content Styling
    ============================================ */
 
