@@ -2,6 +2,7 @@
 layout: page
 title: Requirements Resolution Specification
 nav-title: Requirements Resolution
+description: Normative specification defining how a Gemara Policy resolves an imported Control Catalog into an in-play effective requirements set.
 ---
 
 This specification defines how a Gemara **[Policy](../model/05.3-Layer-3.html)** (Layer 3) resolves a single **[Control Catalog](../model/05.2-Layer-2.html)** import into an **Effective Requirements Set** (represented as a derived `ControlCatalog`).
