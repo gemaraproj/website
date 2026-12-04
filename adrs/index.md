@@ -24,7 +24,7 @@ They capture:
 
 ADRs follow the format described at [adr.github.io](https://adr.github.io/), with the following structure:
 
-1. **Status** - Proposed, Accepted, Deprecated, or Superseded
+1. **Status** - Accepted, Deprecated, or Superseded. Some older records use Proposed or Rejected; new ADRs start as Accepted.
 2. **Context** - The situation and problem that led to this decision
 3. **Decision** - The architectural decision and its rationale
 4. **Consequences** - Positive, negative, and neutral outcomes
@@ -44,3 +44,13 @@ Don't create an ADR for:
 - Routine implementation details
 - Temporary workarounds
 - Decisions that are clearly the only viable option
+
+## ADRs and Enhancement Proposals
+
+An ADR records a decision after it is made. To propose a significant change, start with an
+enhancement proposal in the [enhancements repository](https://github.com/gemaraproj/enhancements)
+instead. Once maintainers accept the proposal, write an ADR for each architectural decision it makes
+and link the two.
+
+A decision that doesn't need a proposal can go straight to an ADR, as long as it isn't contested.
+If reviewers disagree on the ADR, move the discussion to an enhancement proposal.
