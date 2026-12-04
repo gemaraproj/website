@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Conclusion
+description: "Conclusion of the Gemara model and how the OpenSSF Gemara project maintains its schemas and lexicon."
 ---
 
 This model provides a clear, actionable, and extensible framework for engineering modern Governance, Risk, and Compliance programs. By establishing a common vocabulary and a logical, layered architecture, it demystifies the complex interactions between high-level Guidance, technical Controls, organizational Policy, and automated Enforcement.
@@ -12,5 +13,4 @@ The community-maintained schemas are open to extension or, in extreme cases, mod
 The Gemara Project offers a structured path toward Automated Governance by bridging the divide between high-level industry frameworks and technology-specific safeguards. By providing a common logical basis for GRC Engineering, the project moves beyond abstract concepts to offer a practical, machine-optimized foundation for the modern secure software factory.
 
 - **< Previous Page**: [The Need for Machine-Optimized Documentation Standards](./08-applying)
-<!-- - **> Next Page**: [Gemara SDKs](TODO)-->
 - **> Next Page**: [Authors & Acknowledgments](./10-acknowledgement)

@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Define Control Inheritance Conventions for Multi-Party Governance
+description: "ADR-0023: propose resp:* applicability-group conventions and decoupled policy assessment plans for modeling control inheritance."
 ---
 
 - **ADR:** 0023

@@ -2,6 +2,7 @@ package cmd
 
 import (
 	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -180,4 +181,141 @@ func contains(values []string, want string) bool {
 		}
 	}
 	return false
+}
+
+func TestSplitRoots(t *testing.T) {
+	tests := []struct {
+		input string
+		want  []string
+	}{
+		{"", nil},
+		{"   ", nil},
+		{"Root1", []string{"Root1"}},
+		{"Root1, Root2, Root3", []string{"Root1", "Root2", "Root3"}},
+		{"Root1,,  Root2 , ", []string{"Root1", "Root2"}},
+	}
+
+	for _, tt := range tests {
+		got := splitRoots(tt.input)
+		if len(got) != len(tt.want) {
+			t.Fatalf("splitRoots(%q) length = %d, want %d", tt.input, len(got), len(tt.want))
+		}
+		for i := range got {
+			if got[i] != tt.want[i] {
+				t.Errorf("splitRoots(%q)[%d] = %q, want %q", tt.input, i, got[i], tt.want[i])
+			}
+		}
+	}
+}
+
+func TestSlugify(t *testing.T) {
+	tests := []struct {
+		input string
+		want  string
+	}{
+		{"Control Catalog", "control-catalog"},
+		{"Risk-Catalog", "risk-catalog"},
+		{"Security Policy (v1.0)", "security-policy-v10"},
+		{"Simple", "simple"},
+	}
+
+	for _, tt := range tests {
+		if got := slugify(tt.input); got != tt.want {
+			t.Errorf("slugify(%q) = %q, want %q", tt.input, got, tt.want)
+		}
+	}
+}
+
+func TestFormatStatusBadge(t *testing.T) {
+	tests := []struct {
+		status string
+		want   string
+	}{
+		{"experimental", "<span class=\"badge badge-experimental\">Experimental</span>"},
+		{"stable", "<span class=\"badge badge-stable\">Stable</span>"},
+		{"deprecated", "<span class=\"badge badge-deprecated\">Deprecated</span>"},
+		{"unknown", ""},
+		{"", ""},
+	}
+
+	for _, tt := range tests {
+		if got := formatStatusBadge(tt.status); got != tt.want {
+			t.Errorf("formatStatusBadge(%q) = %q, want %q", tt.status, got, tt.want)
+		}
+	}
+}
+
+func TestLoadManifest(t *testing.T) {
+	tempDir := t.TempDir()
+
+	// Missing file error
+	_, err := loadManifest(filepath.Join(tempDir, "nonexistent.json"))
+	if err == nil {
+		t.Error("expected error for missing manifest file, got nil")
+	}
+
+	// Invalid JSON error
+	badJSON := filepath.Join(tempDir, "bad.json")
+	if err := os.WriteFile(badJSON, []byte("invalid json"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	_, err = loadManifest(badJSON)
+	if err == nil {
+		t.Error("expected error for invalid JSON, got nil")
+	}
+
+	// Valid manifest
+	goodJSON := filepath.Join(tempDir, "good.json")
+	content := `{"schema1.cue": ["ControlCatalog", "Policy"], "schema2.cue": ["Risk"]}`
+	if err := os.WriteFile(goodJSON, []byte(content), 0644); err != nil {
+		t.Fatal(err)
+	}
+	m, err := loadManifest(goodJSON)
+	if err != nil {
+		t.Fatalf("unexpected error for valid manifest: %v", err)
+	}
+	if len(m) != 2 || len(m["schema1.cue"]) != 2 {
+		t.Errorf("manifest parsed incorrectly: %+v", m)
+	}
+}
+
+func TestLoadNavFile(t *testing.T) {
+	tempDir := t.TempDir()
+
+	// Missing file error
+	_, err := loadNavFile(filepath.Join(tempDir, "nonexistent.yml"))
+	if err == nil {
+		t.Error("expected error for missing nav file, got nil")
+	}
+
+	// Invalid YAML error
+	badYAML := filepath.Join(tempDir, "bad.yml")
+	if err := os.WriteFile(badYAML, []byte("invalid: [unclosed"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	_, err = loadNavFile(badYAML)
+	if err == nil {
+		t.Error("expected error for invalid YAML, got nil")
+	}
+
+	// Valid nav file
+	goodYAML := filepath.Join(tempDir, "good.yml")
+	navContent := `
+pages:
+  - title: Control Catalog
+    filename: control-catalog.md
+    schemas:
+      - ControlCatalog
+      - Control
+`
+	if err := os.WriteFile(goodYAML, []byte(navContent), 0644); err != nil {
+		t.Fatal(err)
+	}
+	nav, err := loadNavFile(goodYAML)
+	if err != nil {
+		t.Fatalf("unexpected error for valid nav file: %v", err)
+	}
+	if len(nav.Pages) != 1 || nav.Pages[0].Title != "Control Catalog" || len(nav.Pages[0].Schemas) != 2 {
+		t.Errorf("nav parsed incorrectly: %+v", nav)
+	}
 }
