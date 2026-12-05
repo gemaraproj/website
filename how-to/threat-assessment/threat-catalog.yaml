@@ -43,7 +43,7 @@ imports:
   - reference-id: CCC.Core.Capabilities
     entries:
       - reference-id: CCC.Core.CP29
-        remarks: Active Ingestion
+        remarks: The tool actively pulls container images and configuration from registries.
       - reference-id: CCC.Core.CP18
         remarks: Resource Versioning
       - reference-id: CCC.Core.CP01
@@ -51,9 +51,9 @@ imports:
   - reference-id: CCC.Core.Threats
     entries:
       - reference-id: CCC.Core.TH14
-        remarks: Older Resource Versions are Used
+        remarks: Using older image versions can expose container workloads to known vulnerabilities.
       - reference-id: CCC.Core.TH02
-        remarks: Related transit / interception threat from CCC Core
+        remarks: Registry traffic may be intercepted or modified while images are downloaded.
 
 threats:
   - id: SEC.SLAM.CM.THR01
