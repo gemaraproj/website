@@ -18,16 +18,19 @@ Other artifact types have no OSCAL conversion yet; they are tracked in [go-gemar
 
 ## Before you start
 
-- Go installed.
-- A Gemara artifact that passes `cue vet`, for example the [control catalog](../control-catalog/control-catalog.yaml) from the control catalog guide.
-- A Go module with the SDK and the OSCAL types it returns:
+- Go 1.25 or later.
+- A control catalog that passes `cue vet`. If you followed the [first control catalog tutorial](../../tutorials/first-control-catalog/), copy `my-catalog.yaml` to `control-catalog.yaml`. You can also save the [example catalog](../control-catalog/control-catalog.yaml) as `control-catalog.yaml`.
+
+Set up a Go module in the directory containing `control-catalog.yaml`.
 
 ```bash
 go mod init example.com/oscal-export
-go get github.com/gemaraproj/go-gemara@v0.12.0 github.com/defenseunicorns/go-oscal@v0.7.1
+go get github.com/gemaraproj/go-gemara/gemaraconv@v0.12.0 github.com/defenseunicorns/go-oscal@v0.7.1
 ```
 
 ## Convert a Control Catalog
+
+Save the following program as `main.go` in the same directory as `control-catalog.yaml`.
 
 Load the catalog, convert it, and write it out. An OSCAL JSON document wraps the model in a top-level key (`catalog`, `profile` or `assessment-results`), which `oscal.OscalModels` adds for you.
 
