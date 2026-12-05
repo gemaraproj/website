@@ -74,6 +74,9 @@ Selection and exclusion run against the acquired source catalog to establish whi
    * Any control or assessment requirement matching an entry in `exclusions` is excised (dropped completely).
 3. **Pruning Empty Controls:**
    * A control that has no assessment requirements remaining in play after selection and exclusion is dropped from the resolved catalog.
+4. **Lifecycle `state` (Ignored):**
+   * Controls and assessment requirements carry a lifecycle `state` (`Active`, `Draft`, `Deprecated`, `Retired`), which resolution currently ignores. Selection and exclusion evaluate only `applicability` tags and `exclusions`.
+   * Controls and requirements in any `state` remain in play if selected and not excluded, and `constraints` or `assessment-plans` may target them without error.
 
 ### Step 3: Apply Constraints
 If `constraints` are declared on the import:
@@ -193,15 +196,38 @@ metadata:
       version: "1.0.0"
       description: "Base container control catalog."
 
+stakeholders:
+  parties:
+    - id: platform-engineering
+      name: Platform Engineering
+      type: Human
+      contact:
+        name: "Platform Engineering"
+        affiliation: "Engineering"
+        email: "platform@example.com"
+    - id: ciso
+      name: CISO
+      type: Human
+      contact:
+        name: "CISO"
+        affiliation: "Security"
+        email: "ciso@example.com"
+  roles:
+    - id: platform-owner
+      title: Platform Owner
+    - id: security-lead
+      title: Security Lead
+  assignments:
+    - role-id: platform-owner
+      party-ids: [platform-engineering]
+    - role-id: security-lead
+      party-ids: [ciso]
+
 contacts:
   responsible:
-    - name: "Platform Engineering"
-      affiliation: "Engineering"
-      email: "platform@example.com"
+    - platform-owner
   accountable:
-    - name: "CISO"
-      affiliation: "Security"
-      email: "ciso@example.com"
+    - security-lead
 
 scope:
   in:
