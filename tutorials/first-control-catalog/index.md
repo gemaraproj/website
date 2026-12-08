@@ -10,7 +10,7 @@ It takes about 10 minutes. You don't need to know Gemara or CUE first.
 
 ## Before you start
 
-You need [Go](https://go.dev/doc/install) 1.25 or later and a terminal. Install the CUE command-line tool:
+You need a terminal and the [CUE](https://cuelang.org/docs/introduction/installation/) command-line tool. Install a standalone binary from [CUE's releases](https://github.com/cue-lang/cue/releases) (or via Homebrew), or if you already have [Go](https://go.dev/doc/install) 1.25 or later installed:
 
 ```bash
 go install cuelang.org/go/cmd/cue@latest
@@ -22,12 +22,14 @@ Check that it runs:
 cue version
 ```
 
-If your shell can't find `cue`, add Go's install folder to your `PATH`: `export PATH="$PATH:$(go env GOPATH)/bin"`.
+If you installed with Go and your shell can't find `cue`, add Go's install folder to your `PATH` (for example, `export PATH="$PATH:$(go env GOPATH)/bin"` on macOS/Linux).
 
 Then make an empty folder to work in:
 
 ```bash
-mkdir gemara-tutorial && cd gemara-tutorial
+mkdir gemara-tutorial
+
+cd gemara-tutorial
 ```
 
 ## Step 1: Write the catalog
@@ -118,7 +120,7 @@ Read it from the outside in:
 
 - `_groupValidation."0"` is the check that failed: the group of control number 0, the first control.
 - `["EXAMPLE.WEB.ACCESS"]` is the list of groups the catalog declares, and `"EXAMPLE.WEB.ACESS"` is the value that isn't in it.
-- The last line, `./my-catalog.yaml:27:12`, points at the line and column in your file.
+- The line pointing to `./my-catalog.yaml:27:12` (the last line on macOS/Linux, or the middle line on some Windows/CUE versions) shows the line and column in your file.
 
 The YAML itself was fine. The schema caught a reference to a group that doesn't exist, which a plain YAML linter would miss.
 
