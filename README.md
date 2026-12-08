@@ -34,7 +34,7 @@ Site content sits at the root of the repo, sorted by folder:
 | `reference/` | Reference pages that are not generated (versioning) |
 | `faq/` | Frequently asked questions |
 | `sdk/` | SDK docs |
-| `adrs/` | Architecture Decision Records |
+| `adrs/` | Architecture Decision Records (retired; kept as history) |
 | `community/` | Meetings, Slack, maintainers |
 | `schema/` | Schema reference (**mostly generated** — see below) |
 

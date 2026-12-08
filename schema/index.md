@@ -116,7 +116,7 @@ cue vet -c -d '#ControlCatalog' github.com/gemaraproj/gemara@v1.6.0 your-control
 
 ## Architecture Decisions
 
-Significant implementation changes are documented in [Architecture Decision Records (ADRs)](../adrs/index.html).
+Significant changes start as enhancement proposals in the [enhancements repository](https://github.com/gemaraproj/enhancements), which also record the decisions maintainers make. Earlier decisions are in the [Architecture Decision Records (ADRs)](../adrs/index.html).
 
 ## Schema Standards
 

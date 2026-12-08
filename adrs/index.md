@@ -1,18 +1,20 @@
 ---
 layout: page
-description: "Architecture decision records for Gemara: the context, decision and consequences behind each structural choice."
+description: "Architecture decision records for Gemara: the context, decision and consequences behind past structural choices. New decisions are recorded in enhancement proposals."
 ---
 
 # Architecture Decision Records
 
-Architecture Decision Records document important architectural decisions made in the project. 
+Gemara no longer writes new Architecture Decision Records (ADRs). The records below stay as the
+history of past decisions, and they keep their current statuses.
 
-They capture:
+New decisions are recorded in enhancement proposals in the
+[enhancements repository](https://github.com/gemaraproj/enhancements). Anyone can write a
+proposal. When maintainers choose between options, they record the choice and the reason in the
+proposal's **Decision** section. The proposal and its decision stay in one document.
 
-- The context that led to the decision
-- The decision itself
-- The consequences (positive, negative, and neutral)
-- Alternatives that were considered
+To change or reverse a decision recorded here, open an enhancement proposal and link the ADR it
+affects.
 
 ## Records
 
@@ -22,35 +24,10 @@ They capture:
 
 ## Format
 
-ADRs follow the format described at [adr.github.io](https://adr.github.io/), with the following structure:
+The records follow the format described at [adr.github.io](https://adr.github.io/):
 
-1. **Status** - Accepted, Deprecated, or Superseded. Some older records use Proposed or Rejected; new ADRs start as Accepted.
-2. **Context** - The situation and problem that led to this decision
+1. **Status** - Proposed, Accepted, Rejected, Deprecated, or Superseded
+2. **Context** - The situation and problem that led to the decision
 3. **Decision** - The architectural decision and its rationale
 4. **Consequences** - Positive, negative, and neutral outcomes
 5. **Alternatives Considered** - Other options that were evaluated
-
-## When to Create an ADR
-
-Create an ADR when:
-
-- Making a significant architectural decision that affects the public API
-- Choosing between multiple viable approaches
-- The decision will impact future development or maintenance
-- The decision needs to be communicated to stakeholders
-
-Don't create an ADR for:
-
-- Routine implementation details
-- Temporary workarounds
-- Decisions that are clearly the only viable option
-
-## ADRs and Enhancement Proposals
-
-An ADR records a decision after it is made. To propose a significant change, start with an
-enhancement proposal in the [enhancements repository](https://github.com/gemaraproj/enhancements)
-instead. Once maintainers accept the proposal, write an ADR for each architectural decision it makes
-and link the two.
-
-A decision that doesn't need a proposal can go straight to an ADR, as long as it isn't contested.
-If reviewers disagree on the ADR, move the discussion to an enhancement proposal.
