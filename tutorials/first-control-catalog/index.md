@@ -120,7 +120,7 @@ Read it from the outside in:
 
 - `_groupValidation."0"` is the check that failed: the group of control number 0, the first control.
 - `["EXAMPLE.WEB.ACCESS"]` is the list of groups the catalog declares, and `"EXAMPLE.WEB.ACESS"` is the value that isn't in it.
-- The line pointing to `./my-catalog.yaml:27:12` (the last line on macOS/Linux, or the middle line on some Windows/CUE versions) shows the line and column in your file.
+- Look for `my-catalog.yaml:27:12` in the output. It points to line 27, column 12 in your catalog.
 
 The YAML itself was fine. The schema caught a reference to a group that doesn't exist, which a plain YAML linter would miss.
 
