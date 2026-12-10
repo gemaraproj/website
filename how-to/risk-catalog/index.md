@@ -149,7 +149,7 @@ The catalog must validate against `#RiskCatalog` in [riskcatalog.cue](https://gi
 Using the **published** module:
 
 ```bash
-go install cuelang.org/go/cmd/cue@latest
+go install cuelang.org/go/cmd/cue@v0.15.4
 cue vet -c -d '#RiskCatalog' github.com/gemaraproj/gemara@v1.6.0 your-risk-catalog.yaml
 ```
 

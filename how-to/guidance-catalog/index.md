@@ -161,7 +161,7 @@ The catalog must conform to Guidance Catalog Definition defined in the CUE modul
 Using the **published** module:
 
 ```bash
-go install cuelang.org/go/cmd/cue@latest
+go install cuelang.org/go/cmd/cue@v0.15.4
 cue vet -c -d '#GuidanceCatalog' github.com/gemaraproj/gemara@v1.6.0 your-guidance.yaml
 ```
 

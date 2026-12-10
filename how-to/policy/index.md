@@ -246,7 +246,7 @@ The policy must conform to the Policy Definition defined in the CUE module. Vali
 Using the **published** module:
 
 ```bash
-go install cuelang.org/go/cmd/cue@latest
+go install cuelang.org/go/cmd/cue@v0.15.4
 cue vet -c -d '#Policy' github.com/gemaraproj/gemara@v1.6.0 your-policy.yaml
 ```
 

@@ -86,7 +86,7 @@ jobs:
 
       # Pinned: a CUE release can require a newer Go than go-version above.
       - name: Install CUE
-        run: go install cuelang.org/go/cmd/cue@v0.18.0
+        run: go install cuelang.org/go/cmd/cue@v0.15.4
         
       - name: Validate Policy example
         run: |
