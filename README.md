@@ -34,7 +34,7 @@ Site content sits at the root of the repo, sorted by folder:
 | `reference/` | Reference pages that are not generated (versioning) |
 | `faq/` | Frequently asked questions |
 | `sdk/` | SDK docs |
-| `adrs/` | Architecture Decision Records |
+| `adrs/` | Redirects to the ADRs in gemaraproj/enhancements |
 | `community/` | Meetings, Slack, maintainers |
 | `schema/` | Schema reference (**mostly generated** — see below) |
 
