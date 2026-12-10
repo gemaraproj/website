@@ -17,30 +17,88 @@ how we like AI-assisted work to be attributed.
   titles, for example `docs: fix typo on the model page`.
 - Run `make cleanup` before committing to clear out generated files.
 
-Planning something larger? Come say hello first. We're happy to help shape
+Planning something larger? Read [Issue or proposal?](#issue-or-proposal) and come say hello first. We're happy to help shape
 the idea:
 
 - **Slack:** [#gemara](https://openssf.slack.com/archives/C09A9PP765Q) on OpenSSF Slack
 - **Meetings:** every other Thursday — see the [OpenSSF calendar](https://calendar.google.com/calendar/u/0?cid=czYzdm9lZmhwNWk5cGZsdGI1cTY3bmdwZXNAZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ)
 
-## Start with an issue
+## Issue or proposal?
 
-Every non-trivial change starts with an issue. New issues arrive labeled
-`maintainer-triage`, which means no maintainer has responded yet. Wait for a
-maintainer to remove the label before opening a pull request. That's the
-signal that the scope is agreed and the work is ready to start. This applies
-to issues you open yourself too. Pull requests for changes whose issue still
-carries the label are moved to draft automatically, so no one's work is
-closed, just paused until the scope conversation happens. Maintainers don't
-review a pull request while its issue is waiting for triage. Typo fixes, small
-documentation corrections, and test-only changes don't need an issue first.
+Every change takes one of two routes. Pick the route before you write
+anything.
 
-Triage decides whether a change is worth making, not only whether the problem
-is real: who runs into it, and what fixing it buys.
+**Open an issue** in the affected repository for:
 
-Opening the issue first provides a chance to shape the idea together
-before time is spent on it, and to catch scope or design questions early,
-when they're cheap to fix and review.
+- a bug
+- a documentation fix or improvement
+- a small, backward-compatible addition, such as a new optional field
+- anything you aren't sure about
+
+Then follow [the issue route](#the-issue-route) below.
+
+**Write an enhancement proposal** in the
+[enhancements repository](https://github.com/gemaraproj/enhancements) when a
+change:
+
+- adds, removes, or renames an artifact type, or reshapes an existing one
+- breaks the schema contract (see [Schema compatibility](#schema-compatibility))
+- changes the logical model or how layers relate to each other
+- spans more than one repository, such as the schemas, the SDKs, and this site
+- needs discussion before anyone can agree on a design
+
+Then follow [Writing a proposal](#writing-a-proposal) below.
+
+Not sure which route? Open an issue and ask. A maintainer will tell you if it
+needs a proposal.
+
+The **Feature request** issue template and the `enhancement` label are for
+issues. They are not enhancement proposals.
+
+## The issue route
+
+Follow these steps in order. Don't skip ahead.
+
+1. **Search before you open anything.** Look through the repository's open
+   and closed issues and its open pull requests. In gemaraproj/gemara, that's
+   the [issues](https://github.com/gemaraproj/gemara/issues?q=is%3Aissue) and
+   [pull requests](https://github.com/gemaraproj/gemara/pulls). If an issue
+   already covers your problem, comment there with your use case instead of
+   opening a new one. If a pull request already exists for it, review or
+   comment on that pull request instead of opening another.
+2. **Open one issue per problem,** using the issue template. Say who runs into
+   the problem and what fixing it would make possible.
+3. **Wait for triage.** New issues arrive labeled `maintainer-triage`, which
+   means no maintainer has looked yet. Wait for a maintainer to remove the
+   label. That means the scope is agreed and the work is worth doing. This
+   applies to issues you open yourself too. Triage decides whether a change is
+   worth making, not only whether the problem is real.
+4. **Ask to be assigned.** Comment on the issue that you'd like to work on it.
+5. **Wait for a maintainer to assign you.** Don't start work until the issue
+   is assigned to you. If someone else is assigned, pick a different issue.
+6. **Open one pull request for the issue,** and link it in the description,
+   for example `Fixes #123`.
+7. **If you stop,** say so on the issue so a maintainer can assign someone
+   else.
+
+What happens if you skip a step:
+
+- A pull request with no linked issue gets the `needs-issue` label and may be
+  closed.
+- A pull request whose issue still carries `maintainer-triage` is moved to
+  draft automatically and isn't reviewed until the issue is triaged. No one's
+  work is closed, just paused.
+- A pull request for an issue that isn't assigned to you isn't reviewed, and
+  may be closed.
+- A second pull request for an issue that already has one may be closed as a
+  duplicate.
+
+Typo fixes, small documentation corrections, and test-only changes don't need
+an issue. You can open a pull request for those directly.
+
+Opening the issue first gives everyone a chance to shape the idea before time
+is spent on it, and to catch scope or design questions early, when they're
+cheap to fix and review.
 
 ## Pull request limits
 
@@ -57,23 +115,20 @@ pace with.
 If you're adding test coverage, bundle related tests into one pull request;
 it counts once toward the limit.
 
-## Proposals
+## Writing a proposal
 
-Some changes need an enhancement proposal before anyone writes code. Write
-one in the [enhancements repository](https://github.com/gemaraproj/enhancements)
-when a change:
+Anyone can write a proposal.
 
-- adds, removes, or renames an artifact type, or reshapes an existing one
-- breaks the schema contract (see [Schema compatibility](#schema-compatibility))
-- changes the logical model or how layers relate to each other
-- spans more than one repository, such as the schemas, the SDKs, and this site
-- needs discussion before anyone can agree on a design
+1. **Search first.** Look through the
+   [enhancements issues and pull requests](https://github.com/gemaraproj/enhancements/issues?q=)
+   for an existing proposal on the same topic.
+2. **Open a tracking issue** in the enhancements repository with the
+   *Enhancement* template. Its number becomes the proposal number.
+3. **Write the proposal** and open a pull request. The
+   [enhancements README](https://github.com/gemaraproj/enhancements#process)
+   walks through each stage.
 
-Anyone can write a proposal. Open a tracking issue in the enhancements
-repository first; its number becomes the proposal number. A proposal can be
-revised at any time until the change ships. The
-[enhancements README](https://github.com/gemaraproj/enhancements#process)
-walks through each step.
+A proposal can be revised at any time until the change ships.
 
 ## Who decides
 
