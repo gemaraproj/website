@@ -84,7 +84,7 @@ imports:
   - reference-id: CCC.Core.Capabilities
     entries:
       - reference-id: CCC.Core.CP29
-        remarks: Active Ingestion
+        remarks: The tool actively pulls container images and configuration from registries.
       - reference-id: CCC.Core.CP18
         remarks: Resource Versioning
 ```
@@ -148,7 +148,7 @@ imports:
   - reference-id: CCC.Core.Threats
     entries:
       - reference-id: CCC.Core.TH14
-        remarks: Older Resource Versions are Used
+        remarks: Using older image versions can expose container workloads to known vulnerabilities.
   - reference-id: SEC.SLAM.CM.CAP
     entries:
       - reference-id: SEC.SLAM.CM.CAP01
@@ -211,7 +211,7 @@ imports:
   - reference-id: CCC.Core.Capabilities
     entries:
       - reference-id: CCC.Core.CP29
-        remarks: Active Ingestion
+        remarks: The tool actively pulls container images and configuration from registries.
       - reference-id: CCC.Core.CP18
         remarks: Resource Versioning
 groups:
@@ -264,7 +264,7 @@ imports:
   - reference-id: CCC.Core.Threats
     entries:
       - reference-id: CCC.Core.TH14
-        remarks: Older Resource Versions are Used
+        remarks: Using older image versions can expose container workloads to known vulnerabilities.
   - reference-id: SEC.SLAM.CM.CAP
     entries:
       - reference-id: SEC.SLAM.CM.CAP01
