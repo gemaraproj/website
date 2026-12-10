@@ -34,6 +34,8 @@ Reuse the same component or technology as your threat assessment. You will refer
 
 We continue with the container management tool example (SEC.SLAM.CM) and assume a threat catalog for it already exists.
 
+If you skipped the threat assessment, you can still create a control catalog, but you won't be able to link controls to threats. In that case, leave out the threat catalog entry in `metadata.mapping-references` and the `threats` field on each control.
+
 ### Step 1: Setting Up Metadata
 
 Declare your control catalog and the catalogs it refers to. The fields that need a decision:
