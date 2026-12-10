@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Contributing
-description: "How to contribute to Gemara: getting started, signing off commits (DCO), and working with AI tools."
+description: "How to contribute to Gemara: issues and triage, proposals, decisions, schema compatibility, signing off commits (DCO), and working with AI tools."
 nav-title: Contributing
 ---
 
@@ -116,7 +116,7 @@ Maintainers turn away any other edit to a merged ADR in review.
 
 ## Schema compatibility
 
-The schemas are a public contract. The [versioning page](../../reference/versioning/)
+The schemas are a public contract. The [versioning page](../reference/versioning/)
 covers releases and the schema lifecycle. For changes to Stable schemas:
 
 - **Adding an enum value** is an additive change and ships in a minor release.
