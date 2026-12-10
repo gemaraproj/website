@@ -139,7 +139,7 @@ Validate with CUE:
 **Validation commands:**
 
 ```bash
-go install cuelang.org/go/cmd/cue@latest
+go install cuelang.org/go/cmd/cue@v0.15.4
 cue vet -c -d '#MappingDocument' github.com/gemaraproj/gemara@v1.6.0 your-mapping-document-example.yaml
 ```
 

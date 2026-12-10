@@ -211,7 +211,7 @@ Validate the final catalog with CUE:
 **Validation commands:**
 
 ```bash
-go install cuelang.org/go/cmd/cue@latest
+go install cuelang.org/go/cmd/cue@v0.15.4
 cue vet -c -d '#ControlCatalog' github.com/gemaraproj/gemara@v1.6.0 your-control-catalog.yaml
 ```
 
@@ -365,7 +365,7 @@ controls:
 Using the **published** module:
 
 ```bash
-go install cuelang.org/go/cmd/cue@latest
+go install cuelang.org/go/cmd/cue@v0.15.4
 cue vet -c -d '#ControlCatalog' github.com/gemaraproj/gemara@v1.6.0 your-control-catalog.yaml
 ```
 

@@ -108,7 +108,7 @@ Schema documentation generated from CUE. One page per schema file:
 
 ```bash
 # Install CUE
-go install cuelang.org/go/cmd/cue@latest
+go install cuelang.org/go/cmd/cue@v0.15.4
 
 # Validate a control catalog using the ControlCatalog definition
 cue vet -c -d '#ControlCatalog' github.com/gemaraproj/gemara@v1.6.0 your-controls.yaml
