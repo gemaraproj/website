@@ -56,7 +56,7 @@ risks:
       - reference-id: CCC.Core.Threats
         entries:
           - reference-id: CCC.Core.TH14
-            remarks: "Older Resource Versions are Used"
+            remarks: "Mutable tags and unpinned references let workloads pull outdated container images with known vulnerabilities."
   - id: "R02"
     title: "Container Image Tampering or Poisoning"
     description: "Images may be tampered with in transit or at rest, or built from poisoned dependencies or build pipelines."
@@ -67,8 +67,8 @@ risks:
       - reference-id: CCC.Core.Threats
         entries:
           - reference-id: CCC.Core.TH14
-            remarks: "Older Resource Versions are Used"
+            remarks: "Outdated base images and unpatched build dependencies widen the exposure to poisoned builds."
       - reference-id: "SEC.SLAM.CM.THR"
         entries:
           - reference-id: "SEC.SLAM.CM.THR01"
-            remarks: "Container Image Tampering or Poisoning"
+            remarks: "Unverified image digests allow modified or malicious images to enter deployment pipelines undetected."
