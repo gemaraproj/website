@@ -22,7 +22,18 @@ Check that it runs:
 cue version
 ```
 
-If your shell can't find `cue`, add Go's install folder to your `PATH`: `export PATH="$PATH:$(go env GOPATH)/bin"`.
+On macOS and Linux, add Go's install directory to your `PATH` if your shell can't find `cue`.
+
+```bash
+cue_bin="$(go env GOBIN)"
+if [ -z "$cue_bin" ]; then
+  gopath="$(go env GOPATH)"
+  cue_bin="${gopath%%:*}/bin"
+fi
+export PATH="$PATH:$cue_bin"
+```
+
+Run `cue version` again to check.
 
 Then make an empty folder to work in:
 
