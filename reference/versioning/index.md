@@ -18,7 +18,7 @@ The core specification release versions the CUE schemas as a single unit.
 | Change Type | Version Bump | Examples                                                     |
 |:------------|:-------------|:-------------------------------------------------------------|
 | Major       | v2.0.0       | Breaking changes to Stable schemas.                         |
-| Minor       | v1.(x+1).0   | Additive changes, schema promotions, or new optional fields. |
+| Minor       | v1.(x+1).0   | Additive changes, schema promotions, new optional fields, or new enum values. |
 | Patch       | v1.x.(y+1)   | Bug fixes in schema logic or documentation.                  |
 
 ## Schema Lifecycle and Major Version Example
@@ -52,6 +52,22 @@ The following table illustrates how schemas progress through their lifecycle and
 * Stable schemas may only reference other Stable types.
 * Stable schemas maintain backward and forward compatibility within major versions, allowing **additive optional changes** only.
 * Breaking changes require major version increments and should be avoided in all normal circumstances.
+
+### Readers and validators
+
+* Adding a value to an enum is an additive change and ships in a minor release.
+* Readers must tolerate what a newer minor version adds: ignore unknown optional fields, and accept enum values they don't recognize, keeping the original value rather than failing the document.
+* Readers shouldn't treat an unrecognized value as a favorable outcome. For example, an unrecognized evaluation result shouldn't roll up to `Passed`.
+* Validate a document against the schema for the version in its `gemara-version`, not whatever schema the tool happens to have. Schema definitions are closed, so an older schema will reject fields and values a newer minor version added, and no reader tolerance changes that.
+
+### When validation can be tightened
+
+Within a major version, tightening validation on a Stable schema is allowed when it doesn't change the documented contract:
+
+* It fixes a bug, meaning the schema accepted values the documented contract never allowed.
+* It enforces a rule the documentation already states. If a doc comment says a value "must be" something and the schema doesn't check it, the check can be added later, because the expectation was already set. This ships as a patch.
+
+Tightening that adds a new rule the documentation never stated is a breaking change and needs a major version.
 
 ## Deprecated Status
 
