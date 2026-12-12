@@ -22,6 +22,10 @@ For a system or component → [Threat Assessment Guide](threat-assessment/) — 
 
 That mitigate those threats → [Control Catalog Guide](control-catalog/) — create a control catalog with assessment requirements and threat-mappings (Layer 2).
 
+### Modeling control inheritance and shared responsibility
+
+Express multi-party responsibility (Native, Configurable, Inherited, Shared, Custom) across upstream platforms and downstream policies → [Control Inheritance Guide](control-inheritance/) (Layer 2 & Layer 3).
+
 ### Understanding what threats and controls exist
 
 Before writing policy → [Threat Assessment Guide](threat-assessment/) for threats and capabilities, and [Control Catalog Guide](control-catalog/) for threat-informed controls and assessment requirements (Layer 2).
@@ -66,6 +70,7 @@ Package an artifact and everything it imports as an OCI bundle and push it to a 
 |-------|----------|-------|
 | **Layer 1** — Guidance | Guidance Catalog (guidelines, groups, mapping-references); [Principle Catalog](https://gemara.openssf.org/schema/principlecatalog.html) (principles, groups) | [Guidance Catalog Guide](guidance-catalog/) |
 | **Layer 2** — Controls | Threat Catalog + Control Catalog (assessment requirements, threats) | [Threat Assessment](threat-assessment/), [Control Catalog](control-catalog/) |
+| **Layer 2 / 3** — Inheritance | Control Catalog + Policy (shared responsibility, decoupled validation) | [Control Inheritance Guide](control-inheritance/) |
 | **Layer 3** — Policy   | Policy Document (scope, imports, adherence)                  | [Policy Guide](policy/) |
 | **Layer 3** — Risks    | Risk Catalog (risk categories, appetite, risks, optional rank and threat mappings) | [Risk Catalog Guide](risk-catalog/) |
 | **Cross-artifact**     | Mapping Document (typed `source`/`target` references, `targets` per mapping, relationship types; entry types per schema include guidelines, controls, Principle, threats, risks, and others) | [Mapping Document Guide](mapping-document/) |
