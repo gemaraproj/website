@@ -49,9 +49,9 @@ change:
 
 Then follow [Writing a proposal](#writing-a-proposal) below.
 
-Don't open a pull request that adds or changes schema design, semantics, or
-normative rules (MUST, SHOULD) until a maintainer has agreed to the design on
-the issue or in an accepted proposal.
+If your change touches schema design or the rules a document must follow,
+get a maintainer's agreement on the design before you open a pull request,
+on the issue or in an accepted proposal.
 
 Not sure which route? Open an issue and ask. A maintainer will tell you if it
 needs a proposal.
@@ -89,15 +89,6 @@ Follow these steps in order. Don't skip ahead.
    for example `Fixes #123`.
 7. **If you stop,** say so on the issue so a maintainer can assign someone
    else.
-
-Before you open a pull request, check the issue. All of these must be true:
-
-- it doesn't have the `maintainer-triage` label
-- no one else is assigned to it
-- no open pull request is linked to it
-- if a maintainer asked you to wait to be assigned, you're assigned
-- if the change adds or changes schema design, semantics, or normative rules,
-  a maintainer has agreed to the design on the issue
 
 What happens if you skip a step:
 
