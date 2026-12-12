@@ -49,6 +49,8 @@
           url: /sdk/python-sdk
         - title: React SDK
           url: /sdk/react-sdk
+    - title: Requirements resolution
+      url: /specifications/requirements-resolution
     - title: Versioning and lifecycle
       url: /reference/versioning/
 
