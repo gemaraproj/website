@@ -19,6 +19,8 @@
       url: /how-to/threat-assessment/
     - title: Write a control catalog
       url: /how-to/control-catalog/
+    - title: Model control inheritance
+      url: /how-to/control-inheritance/
     - title: Turn best practices into guidance
       url: /how-to/guidance-catalog/
     - title: Map one artifact to another
