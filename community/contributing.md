@@ -172,26 +172,14 @@ Maintainers turn away any other edit to a merged ADR in review.
 ## Schema compatibility
 
 The schemas are a public contract. The [versioning page](../reference/versioning/)
-covers releases and the schema lifecycle. For changes to Stable schemas:
+covers releases, the schema lifecycle, and the compatibility rules for readers,
+validators, and tightening validation. When you change a schema in the
+[gemara repository](https://github.com/gemaraproj/gemara/blob/main/CONTRIBUTING.md#schema-compatibility):
 
-- **Adding an enum value** is an additive change and ships in a minor release.
-- **Readers** (SDKs and tools) must tolerate what a newer minor version adds:
-  ignore unknown optional fields, and accept enum values they don't recognize,
-  keeping the original value instead of failing the document.
-- **Readers must not treat an unrecognized value as a good outcome.** For
-  example, an unrecognized evaluation result never rolls up to `Passed`.
-- **Validate a document against the schema for its `gemara-version`,** not
-  whichever schema a tool happens to have. An older schema rejects fields and
-  values that a newer minor version added.
-- **Tightening validation** within a major version is allowed only when it
-  fixes a bug (the schema accepted values the documented contract never
-  allowed) or enforces a rule the documentation already states. It ships as a
-  patch and still needs a reviewed `.oasdiff-allow` entry. Tightening that adds
-  a rule the documentation never stated is a breaking change.
-- **Breaking changes** need a major version, or a narrowly scoped, justified
-  `.oasdiff-allow` entry in a reviewed pull request. Run `make breaking-check`
-  in the [gemara repository](https://github.com/gemaraproj/gemara/blob/main/CONTRIBUTING.md#schema-compatibility)
-  before you open a schema pull request.
+- **Run `make breaking-check`** before you open the pull request.
+- **Add a `.oasdiff-allow` entry** for any change it flags that the versioning
+  page allows without a major version, such as tightening validation. Keep the
+  entry narrowly scoped and justify it in the pull request for review.
 
 ## DCO
 
