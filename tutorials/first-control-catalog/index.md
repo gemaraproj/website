@@ -10,7 +10,7 @@ It takes about 10 minutes. You don't need to know Gemara or CUE first.
 
 ## Before you start
 
-You need a terminal and the [CUE](https://cuelang.org/docs/introduction/installation/) command-line tool. Install a standalone binary from [CUE's releases](https://github.com/cue-lang/cue/releases) (or via Homebrew), or if you already have [Go](https://go.dev/doc/install) 1.25 or later installed:
+You need a terminal and the [CUE](https://cuelang.org/docs/introduction/installation/) command-line tool. Install a standalone binary from [CUE v0.15.4 releases](https://github.com/cue-lang/cue/releases/tag/v0.15.4) (or via Homebrew), or if you already have [Go](https://go.dev/doc/install) 1.25 or later installed:
 
 ```bash
 go install cuelang.org/go/cmd/cue@latest
@@ -107,7 +107,7 @@ Now make a mistake on purpose. In the first control, change `group: EXAMPLE.WEB.
 cue vet -c -d '#ControlCatalog' github.com/gemaraproj/gemara@v1.6.0 my-catalog.yaml
 ```
 
-This time CUE reports an error (the cache paths in the middle lines will differ on your machine):
+This time CUE reports an error (the cache paths will differ on your machine):
 
 ```text
 _groupValidation."0": invalid value ["EXAMPLE.WEB.ACCESS"] (does not satisfy list.Contains("EXAMPLE.WEB.ACESS")):
