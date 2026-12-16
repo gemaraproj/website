@@ -49,6 +49,10 @@ change:
 
 Then follow [Writing a proposal](#writing-a-proposal) below.
 
+If your change touches schema design or the rules a document must follow,
+get a maintainer's agreement on the design before you open a pull request,
+on the issue or in an accepted proposal.
+
 Not sure which route? Open an issue and ask. A maintainer will tell you if it
 needs a proposal.
 
@@ -73,9 +77,14 @@ Follow these steps in order. Don't skip ahead.
    label. That means the scope is agreed and the work is worth doing. This
    applies to issues you open yourself too. Triage decides whether a change is
    worth making, not only whether the problem is real.
-4. **Ask to be assigned.** Comment on the issue that you'd like to work on it.
-5. **Wait for a maintainer to assign you.** Don't start work until the issue
-   is assigned to you. If someone else is assigned, pick a different issue.
+4. **Say you're taking it.** Comment on the issue that you'd like to work on
+   it. If someone else is assigned, or a pull request is already linked to
+   the issue, pick a different issue.
+5. **Wait to be assigned, if a maintainer asks.** When volume is high,
+   maintainers may ask you to wait to be assigned before you start. If they
+   do, don't start until the issue is assigned to you. If more than one
+   person asks, the person who reported the issue gets first pick; otherwise
+   it goes to the first person who asked after triage.
 6. **Open one pull request for the issue,** and link it in the description,
    for example `Fixes #123`.
 7. **If you stop,** say so on the issue so a maintainer can assign someone
@@ -86,10 +95,9 @@ What happens if you skip a step:
 - A pull request with no linked issue gets the `needs-issue` label and may be
   closed.
 - A pull request whose issue still carries `maintainer-triage` is moved to
-  draft automatically and isn't reviewed until the issue is triaged. No one's
-  work is closed, just paused.
-- A pull request for an issue that isn't assigned to you isn't reviewed, and
-  may be closed.
+  draft automatically and isn't reviewed until the issue is triaged.
+- A pull request for an issue that's assigned to someone else, or that you
+  were asked to wait on, isn't reviewed, and may be closed.
 - A second pull request for an issue that already has one may be closed as a
   duplicate.
 
@@ -129,17 +137,6 @@ Anyone can write a proposal.
    walks through each stage.
 
 A proposal can be revised at any time until the change ships.
-
-## Who decides
-
-Maintainers decide schema and design questions. When contributors on an issue
-agree on a change, that agreement is input to the decision, not the decision
-itself. Maintainers also weigh what they know about adopters who don't
-publish their documents.
-
-A field or type is removed only when it has no real use case, or when it adds
-complexity for little benefit. Not finding it in public documents isn't
-evidence of either.
 
 ## Architecture Decision Records
 
@@ -192,6 +189,11 @@ covers releases and the schema lifecycle. For changes to Stable schemas:
   `.oasdiff-allow` entry in a reviewed pull request. Run `make breaking-check`
   in the [gemara repository](https://github.com/gemaraproj/gemara/blob/main/CONTRIBUTING.md#schema-compatibility)
   before you open a schema pull request.
+
+For any schema, Stable or not, removing a field or type needs evidence that
+it has no real use case, or that it adds complexity for little benefit.
+Finding it unset in public documents isn't evidence of either, because many
+adopters use Gemara without publishing their documents.
 
 ## DCO
 
