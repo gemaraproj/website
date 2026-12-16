@@ -237,7 +237,9 @@ adherence:
   non-compliance: "Non-compliance is reported to responsible contacts and tracked in issue tracker; critical failures block deployment."
 ```
 
-## Step 7: Validation
+The automated evaluation method runs checks with [Privateer](https://github.com/privateerproj/pvtr), a Layer 5 evaluation framework. Any tool your organization uses for automated checks works here.
+
+### Step 7: Validation
 
 The policy must conform to the Policy Definition defined in the CUE module. Validate with CUE:
 
@@ -250,11 +252,21 @@ go install cuelang.org/go/cmd/cue@v0.15.4
 cue vet -c -d '#Policy' github.com/gemaraproj/gemara@v1.6.0 your-policy.yaml
 ```
 
-Fix any errors (e.g. missing required fields, invalid reference-ids, or type mismatches) so the policy is schema-valid.
+If your shell can't find `cue`, add Go's install folder to your `PATH`: `export PATH="$PATH:$(go env GOPATH)/bin"`.
+
+Fix any errors (e.g. missing required fields or type mismatches) so the policy is schema-valid.
+
+In Gemara v1.6.0, `cue vet` checks structure and types only. It does not check that one id points to another, so a typo in any of these still passes:
+
+- a `reference-id` in `imports` or `risks` that is not in `metadata.mapping-references`
+- a `target-id` in `risks.accepted` that does not match the `id` of a `risks.mitigated` entry
+- a `requirement-id` or assessment requirement `target-id` that is not in the imported catalog
+
+Check these ids by hand before you publish the policy.
 
 ## Minimal Full Example
 
-A complete, schema-valid copy of this policy is in [policy-example.yaml](policy-example.yaml) in this directory. The following combines the snippets above into a single policy document. Omit optional sections when they are not needed; keep the Risk Catalog mapping reference whenever you include a `risks` entry.
+A complete, schema-valid copy of this policy is in [policy-example.yaml](policy-example.yaml) in this directory. The block below is a shortened version of that file. It leaves out `implementation-plan` (Step 5) and, from Step 6, the manual evaluation method, `assessment-plans` and `enforcement-methods`; its `justification` and `non-compliance` text is also shorter. Use `policy-example.yaml` when you want every section. Omit optional sections when they are not needed; keep the Risk Catalog mapping reference whenever you include a `risks` entry.
 
 ```yaml
 title: "Information Security Policy for Cloud and Web Applications"
@@ -343,7 +355,7 @@ adherence:
 
 ## What's Next
 
-- Use the policy in **Layer 5** evaluations to determine whether implementations conform.
-- Use **Layer 7** audit and continuous monitoring to assess policy effectiveness.
+- Use the policy in **[Layer 5](../../model/07.2-Layer-5.html)** evaluations to determine whether implementations conform.
+- Use **[Layer 7](../../model/07.4-Layer-7.html)** audit and continuous monitoring to assess policy effectiveness.
 
 See the [Policy schema documentation](https://gemara.openssf.org/schema/policy.html) and [policy.cue](https://github.com/gemaraproj/gemara/blob/main/policy.cue) for the full specification.
