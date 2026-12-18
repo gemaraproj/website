@@ -10,6 +10,9 @@ It takes about 10 minutes. You don't need to know Gemara or CUE first.
 
 ## Before you start
 
+> **Note (Ubuntu / Linux):** Default system package managers often ship older Go versions (for example, `apt install golang-go` on Ubuntu 24.04 installs Go 1.22, which cannot build `cue@v0.15.4`). Install Go 1.25+ via `sudo snap install go --classic`, download an official tarball from [go.dev/dl](https://go.dev), or install a standalone [CUE release binary](https://github.com).
+
+
 You need [Go](https://go.dev/doc/install) 1.25 or later and a terminal. Install the CUE command-line tool:
 
 ```bash
