@@ -26,6 +26,8 @@ uv add gemara-python
 
 The SDK supports both YAML and JSON document formats (YAML is handled as a superset of JSON). You can load documents either via **dynamic dispatch** or **direct concrete type loading**.
 
+To run the examples below, save the [example control catalog](../how-to/control-catalog/control-catalog.yaml) as `catalog.yaml` and the [example guidance catalog](../how-to/guidance-catalog/guidance-example.yaml) as `guidance.yaml` in your working directory.
+
 ### Dynamic Dispatch Loading (`load` / `loads`)
 
 When working with arbitrary Gemara documents where the type is determined at runtime by the document's `metadata.type` discriminator, use `load` (for files) or `loads` (for strings/bytes):
