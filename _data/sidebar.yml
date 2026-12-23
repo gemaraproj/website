@@ -38,6 +38,8 @@
     - title: Schemas
       url: /schema/
       match: prefix
+    - title: Shared concepts
+      url: /reference/shared-concepts/
     - title: Definitions
       url: /model/02-definitions
     - title: SDKs
