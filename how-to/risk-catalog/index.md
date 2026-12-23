@@ -153,9 +153,15 @@ go install cuelang.org/go/cmd/cue@v0.15.4
 cue vet -c -d '#RiskCatalog' github.com/gemaraproj/gemara@v1.6.0 your-risk-catalog.yaml
 ```
 
-No output means the artifact is valid. Swap `@v1.6.0` for `@latest` to validate against the newest published schema.
+If the command exits successfully with no output, the catalog passes the schema checks. For example, `cue vet` reports missing required fields, unknown risk groups, and duplicate `rank` values.
 
-Fix any errors (e.g. missing required fields, risks present without `groups`, invalid `group` reference, severity or appetite not in allowed enums, **duplicate `rank` values** among risks that set `rank`, or a `threats` outer `reference-id` not listed in `metadata.mapping-references`) so the catalog is schema-valid.
+With Gemara v1.6.0, check the following separately:
+
+* **Threat catalogs:** For each item in `threats`, check that its outer `reference-id` (for example, `CCC.Core.Threats`) matches an `id` in `metadata.mapping-references`.
+* **Threats:** Look up each `entries[].reference-id` (for example, `CCC.Core.TH14`) in that threat catalog.
+* **Severity limits:** If a group sets `max-severity`, compare each risk's `severity` with that limit.
+
+To validate against the newest published schema, replace `@v1.6.0` with `@latest`.
 
 
 ## Minimal Full Example
