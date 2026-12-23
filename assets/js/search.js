@@ -75,6 +75,7 @@
   }
 
   function render(matches, query) {
+    if (document.activeElement !== input) return;
     selectedIndex = -1;
     if (!query) {
       results.innerHTML = '';
@@ -109,23 +110,26 @@
   });
 
   // Hide results when focus leaves the search area, but allow link clicks first.
-  input.addEventListener('blur', function () {
+  form.addEventListener('focusout', function () {
     setTimeout(function () {
-      if (!results.contains(document.activeElement)) {
+      if (!form.contains(document.activeElement)) {
         results.hidden = true;
         selectedIndex = -1;
       }
     }, 150);
   });
 
-  input.addEventListener('keydown', function (e) {
-    if (results.hidden) {
-      if (e.key === 'Escape') {
-        input.value = '';
-        input.blur();
-      }
+  form.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      input.value = '';
+      results.hidden = true;
+      selectedIndex = -1;
+      if (e.target === input) input.blur();
+      else input.focus();
       return;
     }
+    if (results.hidden || e.target !== input) return;
 
     const items = results.querySelectorAll('li:not(.search-empty)');
     const count = items.length;
@@ -152,11 +156,6 @@
           link.click();
         }
       }
-    } else if (e.key === 'Escape') {
-      input.value = '';
-      results.hidden = true;
-      selectedIndex = -1;
-      input.blur();
     }
   });
 })();
