@@ -10,10 +10,10 @@ redirect_from:
 
 This guide walks through creating a **Risk Catalog** using the [Gemara](https://gemara.openssf.org/) project. The document conforms to `#RiskCatalog` in [riskcatalog.cue](https://github.com/gemaraproj/gemara/blob/main/riskcatalog.cue) and the published [Risk Catalog schema](https://gemara.openssf.org/schema/riskcatalog.html). Examples use `gemara-version: "1.6.0"` to match the [v1.6.0](https://github.com/gemaraproj/gemara/releases/tag/v1.6.0) specification release; adjust if you target a different Gemara version.
 
-**The basic idea:** A Risk Catalog is a structured list of **[risks](../../model/02-definitions.html#risk)** that might affect an organization, system, or service. You organize them into **groups** (schema type `#RiskCategory`) that express how much risk you are willing to carry ( risk appetite) and optionally cap how bad a single risk in that group can be (**max-severity**). Each risk has an assessed **severity** and can point to Layer 2 **[threats](../../model/02-definitions.html#threat)** so mitigations and policies stay traceable to threat catalogs. Optionally, **`rank`** records a total order among risks in this catalog (for example when several share the same severity); see Step 2.
+**The basic idea:** A Risk Catalog is a structured list of **[risks](../../model/02-definitions.html#risk)** that might affect an organization, system, or service. You organize them into **groups** (schema type `#RiskCategory`) that express how much risk you are willing to carry (risk appetite) and optionally cap how bad a single risk in that group can be (**max-severity**). Each risk has an assessed **severity** and can point to Layer 2 **[threats](../../model/02-definitions.html#threat)** so mitigations and policies stay traceable to threat catalogs. Optionally, **`rank`** records a total order among risks in this catalog (for example when several share the same severity); see Step 2.
 
 In technical terms:
-* **[Risk catalogs](../../model/02-definitions.html#risk-catalog)** declare `metadata` (including `type: RiskCatalog`), **groups** as `#RiskCategory` (id, title, description, `#RiskAppetite` appetite, optional `#Severity` max-severity), and **[risks](../../model/02-definitions.html#risk)** (`#Risk`) with required id, title, description, `group`, and `severity`, plus optional **`rank`**, owner (`#RACI`), impact, and `threats` (`#MultiEntryMapping` from [mapping_inline.cue](https://github.com/gemaraproj/gemara/blob/main/mapping_inline.cue).
+* **[Risk catalogs](../../model/02-definitions.html#risk-catalog)** declare `metadata` (including `type: RiskCatalog`), **groups** as `#RiskCategory` (id, title, description, `#RiskAppetite` appetite, optional `#Severity` max-severity), and **[risks](../../model/02-definitions.html#risk)** (`#Risk`) with required id, title, description, `group`, and `severity`, plus optional **`rank`**, owner (`#RACI`), impact, and `threats` (`#MultiEntryMapping` from [mapping_inline.cue](https://github.com/gemaraproj/gemara/blob/main/mapping_inline.cue)).
 * **When the catalog lists any risks**, the schema requires at least one group (`groups` becomes required in that case).
 * **Groups** use appetite values `Minimal`, `Low`, `Moderate`, or `High` and optional group-level **max-severity** (`Low`, `Medium`, `High`, `Critical`).
 * **Risks** use **severity** at the same scale (`Low` through `Critical`). Optional **`rank`** is an integer; **lower values mean higher relative importance** among risks that set `rank`. Each `rank` value must be **unique** among risks that specify it (partial ranking is allowed: risks without `rank` are unconstrained). Links under `threats` use the same multi-entry mapping pattern as control and threat catalogs; every outer `reference-id` must match an id in `metadata.mapping-references`.
@@ -121,7 +121,7 @@ risks:
       - reference-id: CCC.Core.Threats
         entries:
           - reference-id: CCC.Core.TH14
-            remarks: "Older Resource Versions are Used"
+            remarks: "Mutable tags and unpinned references let workloads pull outdated container images with known vulnerabilities."
   - id: "R02"
     title: "Container Image Tampering or Poisoning"
     description: "Images may be tampered with in transit or at rest, or built from poisoned dependencies or build pipelines."
@@ -132,11 +132,11 @@ risks:
       - reference-id: CCC.Core.Threats
         entries:
           - reference-id: CCC.Core.TH14
-            remarks: "Older Resource Versions are Used"
+            remarks: "Outdated base images and unpatched build dependencies widen the exposure to poisoned builds."
       - reference-id: "SEC.SLAM.CM.THR"
         entries:
           - reference-id: "SEC.SLAM.CM.THR01"
-            remarks: "Container Image Tampering or Poisoning"
+            remarks: "Unverified image digests allow modified or malicious images to enter deployment pipelines undetected."
 ```
 
 
@@ -221,7 +221,7 @@ risks:
       - reference-id: CCC.Core.Threats
         entries:
           - reference-id: CCC.Core.TH14
-            remarks: "Older Resource Versions are Used"
+            remarks: "Mutable tags and unpinned references let workloads pull outdated container images with known vulnerabilities."
   - id: "R02"
     title: "Container Image Tampering or Poisoning"
     description: "Images may be tampered with in transit or at rest, or built from poisoned dependencies or build pipelines."
@@ -232,11 +232,11 @@ risks:
       - reference-id: CCC.Core.Threats
         entries:
           - reference-id: CCC.Core.TH14
-            remarks: "Older Resource Versions are Used"
+            remarks: "Outdated base images and unpatched build dependencies widen the exposure to poisoned builds."
       - reference-id: "SEC.SLAM.CM.THR"
         entries:
           - reference-id: "SEC.SLAM.CM.THR01"
-            remarks: "Container Image Tampering or Poisoning"
+            remarks: "Unverified image digests allow modified or malicious images to enter deployment pipelines undetected."
 ```
 
 
