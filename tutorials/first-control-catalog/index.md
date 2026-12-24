@@ -17,6 +17,7 @@ You need [Go](https://go.dev/doc/install) 1.25 or later and a terminal. Install 
 ```bash
 go install cuelang.org/go/cmd/cue@v0.15.4
 ```
+
 Check that it runs:
 
 ```bash
