@@ -376,7 +376,7 @@ func TestConvertFromNavCrossLinks(t *testing.T) {
 
 	for file, wants := range map[string][]string{
 		"base.md": {
-			`Referenced by</span> <a class="type-chip" href="widget#widget">Widget</a></p>`,
+			"Referenced by</span>\n<div class=\"type-list\">\n<a class=\"type-link\" href=\"widget#widget\">Widget</a>\n</div>",
 			`one \| two`,
 		},
 		"widget.md": {
@@ -405,7 +405,7 @@ func TestConvertFromNavCrossLinks(t *testing.T) {
 	}
 
 	// Metadata's inline use and Item's array use are both Widget; Item's
-	// self-reference must not add a second chip.
+	// self-reference must not add another link.
 	base, err := os.ReadFile(filepath.Join(dir, "base.md"))
 	if err != nil {
 		t.Fatal(err)

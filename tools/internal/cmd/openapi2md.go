@@ -220,12 +220,12 @@ func buildReferencedBy(spec OpenAPISpec) map[string][]string {
 	return refBy
 }
 
-// typeChip renders a schema name as a chip, linked when its page is known.
-func typeChip(name string, schemaToFile map[string]string) string {
+// typeLink renders a schema name, linked when its page is known.
+func typeLink(name string, schemaToFile map[string]string) string {
 	if file, ok := schemaToFile[name]; ok {
-		return fmt.Sprintf("<a class=\"type-chip\" href=\"%s#%s\">%s</a>", file, strings.ToLower(name), name)
+		return fmt.Sprintf("<a class=\"type-link\" href=\"%s#%s\">%s</a>", file, strings.ToLower(name), name)
 	}
-	return fmt.Sprintf("<span class=\"type-chip\">%s</span>", name)
+	return fmt.Sprintf("<span class=\"type-link\">%s</span>", name)
 }
 
 // referencedByStrip renders the "Referenced by" parent cross-links for a schema.
@@ -234,31 +234,31 @@ func referencedByStrip(name string, referencedBy map[string][]string, schemaToFi
 	if len(parents) == 0 {
 		return ""
 	}
-	chips := make([]string, 0, len(parents))
+	links := make([]string, 0, len(parents))
 	for _, p := range parents {
-		chips = append(chips, typeChip(p, schemaToFile))
+		links = append(links, typeLink(p, schemaToFile))
 	}
-	return fmt.Sprintf("<p class=\"schema-refs\"><span class=\"schema-refs-label\">Referenced by</span> %s</p>\n\n", strings.Join(chips, "\n"))
+	return fmt.Sprintf("<div class=\"type-row schema-refs\">\n<span class=\"type-row-label\">Referenced by</span>\n<div class=\"type-list\">\n%s\n</div>\n</div>\n\n", strings.Join(links, "\n"))
 }
 
 // pageHead renders the header block for a nav page: a layer badge linking
-// back to the model chapter, and jump chips for the types on the page.
+// back to the model chapter, and jump links for the types on the page.
 func pageHead(page NavPage) string {
 	var parts []string
 	if chapter, ok := layerModelChapters[page.Layer]; ok {
 		parts = append(parts, fmt.Sprintf("<a class=\"layer-badge\" href=\"../model/%s.html\">Layer %d</a>", chapter, page.Layer))
 	}
 	if len(page.Schemas) > 1 {
-		chips := make([]string, 0, len(page.Schemas))
+		links := make([]string, 0, len(page.Schemas))
 		for _, name := range page.Schemas {
-			chips = append(chips, fmt.Sprintf("<a class=\"type-chip\" href=\"#%s\">%s</a>", strings.ToLower(name), name))
+			links = append(links, fmt.Sprintf("<a class=\"type-link\" href=\"#%s\">%s</a>", strings.ToLower(name), name))
 		}
-		parts = append(parts, fmt.Sprintf("<nav class=\"type-chips\" aria-label=\"Types on this page\">\n%s\n</nav>", strings.Join(chips, "\n")))
+		parts = append(parts, fmt.Sprintf("<nav class=\"type-list\" aria-label=\"Types on this page\">\n%s\n</nav>", strings.Join(links, "\n")))
 	}
 	if len(parts) == 0 {
 		return ""
 	}
-	return fmt.Sprintf("<div class=\"schema-page-head\">\n%s\n</div>\n\n", strings.Join(parts, "\n"))
+	return fmt.Sprintf("<div class=\"type-row schema-page-head\">\n%s\n</div>\n\n", strings.Join(parts, "\n"))
 }
 
 // writeTypeIndex emits an HTML fragment listing every type grouped by page,
@@ -271,16 +271,16 @@ func writeTypeIndex(nav *NavConfig, outputDir string) error {
 		if filename == "" {
 			filename = slugify(page.Title)
 		}
-		buf.WriteString("<section class=\"type-index-group\">\n")
-		buf.WriteString(fmt.Sprintf("<h3><a href=\"%s.html\">%s</a>", filename, html.EscapeString(page.Title)))
+		buf.WriteString("<section class=\"type-row\">\n")
+		buf.WriteString(fmt.Sprintf("<div class=\"type-row-label\">\n<h3><a href=\"%s.html\">%s</a></h3>\n", filename, html.EscapeString(page.Title)))
 		if _, ok := layerModelChapters[page.Layer]; ok {
-			buf.WriteString(fmt.Sprintf(" <span class=\"layer-badge\">Layer %d</span>", page.Layer))
+			buf.WriteString(fmt.Sprintf("<span>Layer %d</span>\n", page.Layer))
 		}
-		buf.WriteString("</h3>\n<p class=\"type-chips\">\n")
+		buf.WriteString("</div>\n<div class=\"type-list\">\n")
 		for _, name := range page.Schemas {
-			buf.WriteString(fmt.Sprintf("<a class=\"type-chip\" href=\"%s.html#%s\">%s</a>\n", filename, strings.ToLower(name), name))
+			buf.WriteString(fmt.Sprintf("<a class=\"type-link\" href=\"%s.html#%s\">%s</a>\n", filename, strings.ToLower(name), name))
 		}
-		buf.WriteString("</p>\n</section>\n")
+		buf.WriteString("</div>\n</section>\n")
 	}
 	buf.WriteString("</div>\n")
 

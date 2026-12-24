@@ -98,175 +98,218 @@ Every type in the specification, grouped by reference page. Select a type to jum
 <!-- SCHEMA_LIST_START -->
 
 <div class="type-index">
-<section class="type-index-group">
+<section class="type-row">
+<div class="type-row-label">
 <h3><a href="base.html">Aliases &amp; Base Types</a></h3>
-<p class="type-chips">
-<a class="type-chip" href="base.html#contact">Contact</a>
-<a class="type-chip" href="base.html#entity">Entity</a>
-<a class="type-chip" href="base.html#actor">Actor</a>
-<a class="type-chip" href="base.html#resource">Resource</a>
-<a class="type-chip" href="base.html#entitytype">EntityType</a>
-<a class="type-chip" href="base.html#email">Email</a>
-<a class="type-chip" href="base.html#datetime">Datetime</a>
-<a class="type-chip" href="base.html#group">Group</a>
-<a class="type-chip" href="base.html#raci">RACI</a>
-<a class="type-chip" href="base.html#lifecycle">Lifecycle</a>
-<a class="type-chip" href="base.html#catalog">Catalog</a>
-<a class="type-chip" href="base.html#log">Log</a>
-<a class="type-chip" href="base.html#artifacttype">ArtifactType</a>
-<a class="type-chip" href="base.html#entrytype">EntryType</a>
-<a class="type-chip" href="base.html#confidencelevel">ConfidenceLevel</a>
-</p>
+</div>
+<div class="type-list">
+<a class="type-link" href="base.html#contact">Contact</a>
+<a class="type-link" href="base.html#entity">Entity</a>
+<a class="type-link" href="base.html#actor">Actor</a>
+<a class="type-link" href="base.html#resource">Resource</a>
+<a class="type-link" href="base.html#entitytype">EntityType</a>
+<a class="type-link" href="base.html#email">Email</a>
+<a class="type-link" href="base.html#datetime">Datetime</a>
+<a class="type-link" href="base.html#group">Group</a>
+<a class="type-link" href="base.html#raci">RACI</a>
+<a class="type-link" href="base.html#lifecycle">Lifecycle</a>
+<a class="type-link" href="base.html#catalog">Catalog</a>
+<a class="type-link" href="base.html#log">Log</a>
+<a class="type-link" href="base.html#artifacttype">ArtifactType</a>
+<a class="type-link" href="base.html#entrytype">EntryType</a>
+<a class="type-link" href="base.html#confidencelevel">ConfidenceLevel</a>
+</div>
 </section>
-<section class="type-index-group">
+<section class="type-row">
+<div class="type-row-label">
 <h3><a href="metadata.html">Metadata</a></h3>
-<p class="type-chips">
-<a class="type-chip" href="metadata.html#metadata">Metadata</a>
-</p>
+</div>
+<div class="type-list">
+<a class="type-link" href="metadata.html#metadata">Metadata</a>
+</div>
 </section>
-<section class="type-index-group">
+<section class="type-row">
+<div class="type-row-label">
 <h3><a href="mapping-inline.html">Mapping Primitives</a></h3>
-<p class="type-chips">
-<a class="type-chip" href="mapping-inline.html#mappingreference">MappingReference</a>
-<a class="type-chip" href="mapping-inline.html#artifactmapping">ArtifactMapping</a>
-<a class="type-chip" href="mapping-inline.html#multientrymapping">MultiEntryMapping</a>
-<a class="type-chip" href="mapping-inline.html#entrymapping">EntryMapping</a>
-<a class="type-chip" href="mapping-inline.html#evidencemapping">EvidenceMapping</a>
-</p>
+</div>
+<div class="type-list">
+<a class="type-link" href="mapping-inline.html#mappingreference">MappingReference</a>
+<a class="type-link" href="mapping-inline.html#artifactmapping">ArtifactMapping</a>
+<a class="type-link" href="mapping-inline.html#multientrymapping">MultiEntryMapping</a>
+<a class="type-link" href="mapping-inline.html#entrymapping">EntryMapping</a>
+<a class="type-link" href="mapping-inline.html#evidencemapping">EvidenceMapping</a>
+</div>
 </section>
-<section class="type-index-group">
-<h3><a href="guidancecatalog.html">Guidance Catalog</a> <span class="layer-badge">Layer 1</span></h3>
-<p class="type-chips">
-<a class="type-chip" href="guidancecatalog.html#guidancecatalog">GuidanceCatalog</a>
-<a class="type-chip" href="guidancecatalog.html#guidancetype">GuidanceType</a>
-<a class="type-chip" href="guidancecatalog.html#guideline">Guideline</a>
-<a class="type-chip" href="guidancecatalog.html#statement">Statement</a>
-<a class="type-chip" href="guidancecatalog.html#rationale">Rationale</a>
-<a class="type-chip" href="guidancecatalog.html#exemption">Exemption</a>
-</p>
+<section class="type-row">
+<div class="type-row-label">
+<h3><a href="guidancecatalog.html">Guidance Catalog</a></h3>
+<span>Layer 1</span>
+</div>
+<div class="type-list">
+<a class="type-link" href="guidancecatalog.html#guidancecatalog">GuidanceCatalog</a>
+<a class="type-link" href="guidancecatalog.html#guidancetype">GuidanceType</a>
+<a class="type-link" href="guidancecatalog.html#guideline">Guideline</a>
+<a class="type-link" href="guidancecatalog.html#statement">Statement</a>
+<a class="type-link" href="guidancecatalog.html#rationale">Rationale</a>
+<a class="type-link" href="guidancecatalog.html#exemption">Exemption</a>
+</div>
 </section>
-<section class="type-index-group">
-<h3><a href="vectorcatalog.html">Vector Catalog</a> <span class="layer-badge">Layer 1</span></h3>
-<p class="type-chips">
-<a class="type-chip" href="vectorcatalog.html#vectorcatalog">VectorCatalog</a>
-<a class="type-chip" href="vectorcatalog.html#vector">Vector</a>
-</p>
+<section class="type-row">
+<div class="type-row-label">
+<h3><a href="vectorcatalog.html">Vector Catalog</a></h3>
+<span>Layer 1</span>
+</div>
+<div class="type-list">
+<a class="type-link" href="vectorcatalog.html#vectorcatalog">VectorCatalog</a>
+<a class="type-link" href="vectorcatalog.html#vector">Vector</a>
+</div>
 </section>
-<section class="type-index-group">
-<h3><a href="principlecatalog.html">Principle Catalog</a> <span class="layer-badge">Layer 1</span></h3>
-<p class="type-chips">
-<a class="type-chip" href="principlecatalog.html#principlecatalog">PrincipleCatalog</a>
-<a class="type-chip" href="principlecatalog.html#principle">Principle</a>
-</p>
+<section class="type-row">
+<div class="type-row-label">
+<h3><a href="principlecatalog.html">Principle Catalog</a></h3>
+<span>Layer 1</span>
+</div>
+<div class="type-list">
+<a class="type-link" href="principlecatalog.html#principlecatalog">PrincipleCatalog</a>
+<a class="type-link" href="principlecatalog.html#principle">Principle</a>
+</div>
 </section>
-<section class="type-index-group">
-<h3><a href="controlcatalog.html">Control Catalog</a> <span class="layer-badge">Layer 2</span></h3>
-<p class="type-chips">
-<a class="type-chip" href="controlcatalog.html#controlcatalog">ControlCatalog</a>
-<a class="type-chip" href="controlcatalog.html#control">Control</a>
-<a class="type-chip" href="controlcatalog.html#assessmentrequirement">AssessmentRequirement</a>
-</p>
+<section class="type-row">
+<div class="type-row-label">
+<h3><a href="controlcatalog.html">Control Catalog</a></h3>
+<span>Layer 2</span>
+</div>
+<div class="type-list">
+<a class="type-link" href="controlcatalog.html#controlcatalog">ControlCatalog</a>
+<a class="type-link" href="controlcatalog.html#control">Control</a>
+<a class="type-link" href="controlcatalog.html#assessmentrequirement">AssessmentRequirement</a>
+</div>
 </section>
-<section class="type-index-group">
-<h3><a href="capabilitycatalog.html">Capability Catalog</a> <span class="layer-badge">Layer 2</span></h3>
-<p class="type-chips">
-<a class="type-chip" href="capabilitycatalog.html#capabilitycatalog">CapabilityCatalog</a>
-<a class="type-chip" href="capabilitycatalog.html#capability">Capability</a>
-</p>
+<section class="type-row">
+<div class="type-row-label">
+<h3><a href="capabilitycatalog.html">Capability Catalog</a></h3>
+<span>Layer 2</span>
+</div>
+<div class="type-list">
+<a class="type-link" href="capabilitycatalog.html#capabilitycatalog">CapabilityCatalog</a>
+<a class="type-link" href="capabilitycatalog.html#capability">Capability</a>
+</div>
 </section>
-<section class="type-index-group">
-<h3><a href="threatcatalog.html">Threat Catalog</a> <span class="layer-badge">Layer 2</span></h3>
-<p class="type-chips">
-<a class="type-chip" href="threatcatalog.html#threatcatalog">ThreatCatalog</a>
-<a class="type-chip" href="threatcatalog.html#threat">Threat</a>
-</p>
+<section class="type-row">
+<div class="type-row-label">
+<h3><a href="threatcatalog.html">Threat Catalog</a></h3>
+<span>Layer 2</span>
+</div>
+<div class="type-list">
+<a class="type-link" href="threatcatalog.html#threatcatalog">ThreatCatalog</a>
+<a class="type-link" href="threatcatalog.html#threat">Threat</a>
+</div>
 </section>
-<section class="type-index-group">
-<h3><a href="riskcatalog.html">Risk Catalog</a> <span class="layer-badge">Layer 3</span></h3>
-<p class="type-chips">
-<a class="type-chip" href="riskcatalog.html#riskcatalog">RiskCatalog</a>
-<a class="type-chip" href="riskcatalog.html#riskcategory">RiskCategory</a>
-<a class="type-chip" href="riskcatalog.html#severity">Severity</a>
-<a class="type-chip" href="riskcatalog.html#riskappetite">RiskAppetite</a>
-<a class="type-chip" href="riskcatalog.html#risk">Risk</a>
-</p>
+<section class="type-row">
+<div class="type-row-label">
+<h3><a href="riskcatalog.html">Risk Catalog</a></h3>
+<span>Layer 3</span>
+</div>
+<div class="type-list">
+<a class="type-link" href="riskcatalog.html#riskcatalog">RiskCatalog</a>
+<a class="type-link" href="riskcatalog.html#riskcategory">RiskCategory</a>
+<a class="type-link" href="riskcatalog.html#severity">Severity</a>
+<a class="type-link" href="riskcatalog.html#riskappetite">RiskAppetite</a>
+<a class="type-link" href="riskcatalog.html#risk">Risk</a>
+</div>
 </section>
-<section class="type-index-group">
-<h3><a href="policy.html">Policy</a> <span class="layer-badge">Layer 3</span></h3>
-<p class="type-chips">
-<a class="type-chip" href="policy.html#policy">Policy</a>
-<a class="type-chip" href="policy.html#scope">Scope</a>
-<a class="type-chip" href="policy.html#dimensions">Dimensions</a>
-<a class="type-chip" href="policy.html#imports">Imports</a>
-<a class="type-chip" href="policy.html#implementationplan">ImplementationPlan</a>
-<a class="type-chip" href="policy.html#implementationdetails">ImplementationDetails</a>
-<a class="type-chip" href="policy.html#risks">Risks</a>
-<a class="type-chip" href="policy.html#mitigatedrisk">MitigatedRisk</a>
-<a class="type-chip" href="policy.html#acceptedrisk">AcceptedRisk</a>
-<a class="type-chip" href="policy.html#adherence">Adherence</a>
-<a class="type-chip" href="policy.html#assessmentplan">AssessmentPlan</a>
-<a class="type-chip" href="policy.html#acceptedmethod">AcceptedMethod</a>
-<a class="type-chip" href="policy.html#modetype">ModeType</a>
-<a class="type-chip" href="policy.html#methodtype">MethodType</a>
-<a class="type-chip" href="policy.html#evaluationmethodtype">EvaluationMethodType</a>
-<a class="type-chip" href="policy.html#enforcementmethodtype">EnforcementMethodType</a>
-<a class="type-chip" href="policy.html#parameter">Parameter</a>
-<a class="type-chip" href="policy.html#guidanceimport">GuidanceImport</a>
-<a class="type-chip" href="policy.html#catalogimport">CatalogImport</a>
-<a class="type-chip" href="policy.html#constraint">Constraint</a>
-<a class="type-chip" href="policy.html#assessmentrequirementmodifier">AssessmentRequirementModifier</a>
-<a class="type-chip" href="policy.html#modtype">ModType</a>
-</p>
+<section class="type-row">
+<div class="type-row-label">
+<h3><a href="policy.html">Policy</a></h3>
+<span>Layer 3</span>
+</div>
+<div class="type-list">
+<a class="type-link" href="policy.html#policy">Policy</a>
+<a class="type-link" href="policy.html#scope">Scope</a>
+<a class="type-link" href="policy.html#dimensions">Dimensions</a>
+<a class="type-link" href="policy.html#imports">Imports</a>
+<a class="type-link" href="policy.html#implementationplan">ImplementationPlan</a>
+<a class="type-link" href="policy.html#implementationdetails">ImplementationDetails</a>
+<a class="type-link" href="policy.html#risks">Risks</a>
+<a class="type-link" href="policy.html#mitigatedrisk">MitigatedRisk</a>
+<a class="type-link" href="policy.html#acceptedrisk">AcceptedRisk</a>
+<a class="type-link" href="policy.html#adherence">Adherence</a>
+<a class="type-link" href="policy.html#assessmentplan">AssessmentPlan</a>
+<a class="type-link" href="policy.html#acceptedmethod">AcceptedMethod</a>
+<a class="type-link" href="policy.html#modetype">ModeType</a>
+<a class="type-link" href="policy.html#methodtype">MethodType</a>
+<a class="type-link" href="policy.html#evaluationmethodtype">EvaluationMethodType</a>
+<a class="type-link" href="policy.html#enforcementmethodtype">EnforcementMethodType</a>
+<a class="type-link" href="policy.html#parameter">Parameter</a>
+<a class="type-link" href="policy.html#guidanceimport">GuidanceImport</a>
+<a class="type-link" href="policy.html#catalogimport">CatalogImport</a>
+<a class="type-link" href="policy.html#constraint">Constraint</a>
+<a class="type-link" href="policy.html#assessmentrequirementmodifier">AssessmentRequirementModifier</a>
+<a class="type-link" href="policy.html#modtype">ModType</a>
+</div>
 </section>
-<section class="type-index-group">
+<section class="type-row">
+<div class="type-row-label">
 <h3><a href="mappingdocument.html">Mapping Document</a></h3>
-<p class="type-chips">
-<a class="type-chip" href="mappingdocument.html#mappingdocument">MappingDocument</a>
-<a class="type-chip" href="mappingdocument.html#mapping">Mapping</a>
-<a class="type-chip" href="mappingdocument.html#mappingtarget">MappingTarget</a>
-<a class="type-chip" href="mappingdocument.html#typedmapping">TypedMapping</a>
-<a class="type-chip" href="mappingdocument.html#relationshiptype">RelationshipType</a>
-</p>
+</div>
+<div class="type-list">
+<a class="type-link" href="mappingdocument.html#mappingdocument">MappingDocument</a>
+<a class="type-link" href="mappingdocument.html#mapping">Mapping</a>
+<a class="type-link" href="mappingdocument.html#mappingtarget">MappingTarget</a>
+<a class="type-link" href="mappingdocument.html#typedmapping">TypedMapping</a>
+<a class="type-link" href="mappingdocument.html#relationshiptype">RelationshipType</a>
+</div>
 </section>
-<section class="type-index-group">
+<section class="type-row">
+<div class="type-row-label">
 <h3><a href="lexicon.html">Lexicon</a></h3>
-<p class="type-chips">
-<a class="type-chip" href="lexicon.html#lexicon">Lexicon</a>
-<a class="type-chip" href="lexicon.html#lexiconterm">LexiconTerm</a>
-<a class="type-chip" href="lexicon.html#lexiconreference">LexiconReference</a>
-</p>
+</div>
+<div class="type-list">
+<a class="type-link" href="lexicon.html#lexicon">Lexicon</a>
+<a class="type-link" href="lexicon.html#lexiconterm">LexiconTerm</a>
+<a class="type-link" href="lexicon.html#lexiconreference">LexiconReference</a>
+</div>
 </section>
-<section class="type-index-group">
-<h3><a href="evaluationlog.html">Evaluation Log</a> <span class="layer-badge">Layer 5</span></h3>
-<p class="type-chips">
-<a class="type-chip" href="evaluationlog.html#evaluationlog">EvaluationLog</a>
-<a class="type-chip" href="evaluationlog.html#controlevaluation">ControlEvaluation</a>
-<a class="type-chip" href="evaluationlog.html#assessmentlog">AssessmentLog</a>
-<a class="type-chip" href="evaluationlog.html#assessmentstep">AssessmentStep</a>
-<a class="type-chip" href="evaluationlog.html#result">Result</a>
-</p>
+<section class="type-row">
+<div class="type-row-label">
+<h3><a href="evaluationlog.html">Evaluation Log</a></h3>
+<span>Layer 5</span>
+</div>
+<div class="type-list">
+<a class="type-link" href="evaluationlog.html#evaluationlog">EvaluationLog</a>
+<a class="type-link" href="evaluationlog.html#controlevaluation">ControlEvaluation</a>
+<a class="type-link" href="evaluationlog.html#assessmentlog">AssessmentLog</a>
+<a class="type-link" href="evaluationlog.html#assessmentstep">AssessmentStep</a>
+<a class="type-link" href="evaluationlog.html#result">Result</a>
+</div>
 </section>
-<section class="type-index-group">
-<h3><a href="enforcementlog.html">Enforcement Log</a> <span class="layer-badge">Layer 6</span></h3>
-<p class="type-chips">
-<a class="type-chip" href="enforcementlog.html#enforcementlog">EnforcementLog</a>
-<a class="type-chip" href="enforcementlog.html#actionresult">ActionResult</a>
-<a class="type-chip" href="enforcementlog.html#enforcementstep">EnforcementStep</a>
-<a class="type-chip" href="enforcementlog.html#justification">Justification</a>
-<a class="type-chip" href="enforcementlog.html#assessmentfinding">AssessmentFinding</a>
-<a class="type-chip" href="enforcementlog.html#disposition">Disposition</a>
-</p>
+<section class="type-row">
+<div class="type-row-label">
+<h3><a href="enforcementlog.html">Enforcement Log</a></h3>
+<span>Layer 6</span>
+</div>
+<div class="type-list">
+<a class="type-link" href="enforcementlog.html#enforcementlog">EnforcementLog</a>
+<a class="type-link" href="enforcementlog.html#actionresult">ActionResult</a>
+<a class="type-link" href="enforcementlog.html#enforcementstep">EnforcementStep</a>
+<a class="type-link" href="enforcementlog.html#justification">Justification</a>
+<a class="type-link" href="enforcementlog.html#assessmentfinding">AssessmentFinding</a>
+<a class="type-link" href="enforcementlog.html#disposition">Disposition</a>
+</div>
 </section>
-<section class="type-index-group">
-<h3><a href="auditlog.html">Audit Log</a> <span class="layer-badge">Layer 7</span></h3>
-<p class="type-chips">
-<a class="type-chip" href="auditlog.html#auditlog">AuditLog</a>
-<a class="type-chip" href="auditlog.html#resulttype">ResultType</a>
-<a class="type-chip" href="auditlog.html#auditresult">AuditResult</a>
-<a class="type-chip" href="auditlog.html#recommendation">Recommendation</a>
-<a class="type-chip" href="auditlog.html#evidence">Evidence</a>
-<a class="type-chip" href="auditlog.html#evidencetype">EvidenceType</a>
-</p>
+<section class="type-row">
+<div class="type-row-label">
+<h3><a href="auditlog.html">Audit Log</a></h3>
+<span>Layer 7</span>
+</div>
+<div class="type-list">
+<a class="type-link" href="auditlog.html#auditlog">AuditLog</a>
+<a class="type-link" href="auditlog.html#resulttype">ResultType</a>
+<a class="type-link" href="auditlog.html#auditresult">AuditResult</a>
+<a class="type-link" href="auditlog.html#recommendation">Recommendation</a>
+<a class="type-link" href="auditlog.html#evidence">Evidence</a>
+<a class="type-link" href="auditlog.html#evidencetype">EvidenceType</a>
+</div>
 </section>
 </div>
 
