@@ -98,12 +98,9 @@ gendocs: genmd
 			} > "$(SCHEMA_DIR)/$$filename.md"; \
 		fi; \
 	done
-	@echo "  >  Updating schema list in $(SCHEMA_DIR)/index.md ..."
-	@if [ -f "$(SCHEMA_DIR)/index.md" ]; then \
-		schema_list_file="$(SCHEMA_DIR)/index.md.schema_list.tmp"; \
-		sh "$(TOOLS_DIR)/scripts/parse-nav.sh" "$(SCHEMA_NAV)" list-pages | while IFS='|' read -r filename title; do \
-			[ -f "$(SCHEMA_DIR)/$$filename.md" ] && echo "- [$$title]($$filename.html)"; \
-		done > "$$schema_list_file"; \
+	@echo "  >  Updating type index in $(SCHEMA_DIR)/index.md ..."
+	@if [ -f "$(SCHEMA_DIR)/index.md" ] && [ -f "$(SPEC_MD_DIR)/typeindex.md" ]; then \
+		schema_list_file="$(SPEC_MD_DIR)/typeindex.md"; \
 		awk -v list_file="$$schema_list_file" ' \
 			BEGIN { \
 				while ((getline line < list_file) > 0) { \
@@ -122,7 +119,6 @@ gendocs: genmd
 			/<!-- SCHEMA_LIST_END -->/ { print; skip=0; next } \
 			skip==0 { print } \
 		' "$(SCHEMA_DIR)/index.md" > "$(SCHEMA_DIR)/index.md.tmp" && \
-		rm -f "$$schema_list_file" && \
 		mv "$(SCHEMA_DIR)/index.md.tmp" "$(SCHEMA_DIR)/index.md"; \
 	fi
 	@echo "  >  Generating definitions table from lexicon ..."

@@ -1345,6 +1345,125 @@ a[href^="http"]:not([href*="gemara"]):not([href*="openssf"]):not(.social-media-l
 }
 
 /* ============================================
+   Schema Reference (type lists, cross-links, type index)
+   ============================================ */
+
+/* A label beside type names in aligned columns. Shared by the type index,
+   the on-page jump lists and "Referenced by". Names use the body text colour
+   so that only page titles carry the accent. */
+.type-row {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: var(--spacing-sm) var(--spacing-lg);
+  align-items: baseline;
+
+  .layer-badge {
+    float: none;
+    justify-self: start;
+    margin-bottom: 0;
+  }
+
+  /* No label (pages outside the layer model): use the full width. */
+  > .type-list:only-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.type-row-label {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+
+  h3 {
+    font-size: 1rem;
+    line-height: 1.4;
+    margin: 0;
+  }
+}
+
+.type-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+  gap: 0.35rem var(--spacing-md);
+}
+
+.type-link,
+.type-link:visited {
+  justify-self: start;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, "Monaco", monospace;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  color: var(--color-text-primary);
+}
+
+.type-link:hover,
+.type-link:focus-visible {
+  color: var(--openssf-purple);
+  text-decoration: underline;
+}
+
+.schema-page-head {
+  padding-bottom: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.schema-refs {
+  margin-bottom: var(--spacing-lg);
+}
+
+.type-index {
+  margin: var(--spacing-xl) 0;
+
+  .type-row {
+    padding: var(--spacing-md) 0;
+    border-top: 1px solid var(--color-border);
+  }
+}
+
+@media screen and (max-width: 800px) {
+  .type-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Required-field tag inside field tables. */
+table .req {
+  display: inline-block;
+  font-family: "IBMPlexSans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0 0.35rem;
+  margin-left: var(--spacing-xs);
+  border-radius: var(--radius-sm);
+  background: rgba(69, 32, 140, 0.12);
+  border: 1px solid rgba(69, 32, 140, 0.25);
+  color: var(--openssf-purple-dark);
+  white-space: nowrap;
+}
+
+[data-theme="dark"] table .req {
+  background: rgba(167, 139, 250, 0.15);
+  border-color: rgba(167, 139, 250, 0.3);
+  color: var(--openssf-purple);
+}
+
+/* Field tables: keep field and type columns tight so descriptions get room. */
+table.schema-fields td:first-child,
+table.schema-fields td:nth-child(2) {
+  white-space: nowrap;
+}
+
+table.schema-fields th:last-child,
+table.schema-fields td:last-child {
+  min-width: 0;
+  white-space: normal;
+  width: 100%;
+}
+
+/* ============================================
    Component Content Styling
    ============================================ */
 

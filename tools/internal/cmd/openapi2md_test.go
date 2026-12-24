@@ -63,7 +63,7 @@ func TestGenerateRootSectionPreservesWrappedDescription(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	output := generateRootSection("Wrapped", schema, spec, map[string]string{})
+	output := generateRootSection("Wrapped", schema, spec, map[string]string{}, "")
 	if strings.Count(output, "`metadata`") != 1 {
 		t.Fatalf("metadata rendered more than once:\n%s", output)
 	}
@@ -82,7 +82,7 @@ func TestResolveSchemaCompositionPreservesXStatus(t *testing.T) {
 		t.Fatalf("x-status = %q, want experimental", schema.XStatus)
 	}
 
-	output := generateRootSection("StatusDerived", schema, spec, map[string]string{})
+	output := generateRootSection("StatusDerived", schema, spec, map[string]string{}, "")
 	if !strings.Contains(output, "badge-experimental") {
 		t.Fatalf("status badge missing from generated output:\n%s", output)
 	}
@@ -127,7 +127,7 @@ func TestFormatFieldTypeResolvesItemsAllOf(t *testing.T) {
 		t.Fatal("resolved items lost inline property extra")
 	}
 
-	output := generateRootSection("ItemsAllOfArray", schema, spec, map[string]string{})
+	output := generateRootSection("ItemsAllOfArray", schema, spec, map[string]string{}, "")
 	if !strings.Contains(output, "array[ItemTarget]") {
 		t.Fatalf("resolved item type missing from generated output:\n%s", output)
 	}
@@ -146,7 +146,7 @@ func TestStripCUEProjectionNotes(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	output := generateRootSection("CUENoteSchema", schema, spec, map[string]string{})
+	output := generateRootSection("CUENoteSchema", schema, spec, map[string]string{}, "")
 	if strings.Contains(output, "Enforced by the CUE schema") {
 		t.Fatalf("CUE projection note leaked into generated output:\n%s", output)
 	}
@@ -162,11 +162,11 @@ func TestPropertyAllOfPreservesRef(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	output := generateRootSection("PropRefAllOf", schema, spec, map[string]string{})
-	if !strings.Contains(output, "**RefTarget**") {
-		t.Fatalf("property allOf $ref lost — expected **RefTarget** in output:\n%s", output)
+	output := generateRootSection("PropRefAllOf", schema, spec, map[string]string{}, "")
+	if !strings.Contains(output, "| RefTarget |") {
+		t.Fatalf("property allOf $ref lost — expected RefTarget type cell in output:\n%s", output)
 	}
-	if strings.Contains(output, "**object**") {
+	if strings.Contains(output, "| object |") {
 		t.Fatalf("property allOf rendered as bare object instead of linked type:\n%s", output)
 	}
 	if !strings.Contains(output, "log maps to the entry") {
@@ -317,5 +317,117 @@ pages:
 	}
 	if len(nav.Pages) != 1 || nav.Pages[0].Title != "Control Catalog" || len(nav.Pages[0].Schemas) != 2 {
 		t.Errorf("nav parsed incorrectly: %+v", nav)
+	}
+}
+
+const navTestSpec = `components:
+  schemas:
+    Metadata:
+      type: object
+      description: Shared fields
+      properties:
+        id: {type: string}
+    Item:
+      type: object
+      properties:
+        parent: {$ref: "#/components/schemas/Item"}
+        note: {type: string, description: "one | two"}
+        _unique: {type: string}
+    Widget:
+      type: object
+      required: [metadata]
+      properties:
+        metadata: {type: object}
+        items:
+          type: array
+          items: {$ref: "#/components/schemas/Item"}
+    _Internal:
+      type: object
+      properties:
+        item: {$ref: "#/components/schemas/Item"}
+`
+
+func runNavConversion(t *testing.T, nav string) (string, error) {
+	t.Helper()
+	dir := t.TempDir()
+	specPath := filepath.Join(dir, "openapi.yaml")
+	navPath := filepath.Join(dir, "nav.yml")
+	for path, content := range map[string]string{specPath: navTestSpec, navPath: nav} {
+		if err := os.WriteFile(path, []byte(content), 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return dir, convertFromNav(specPath, dir, navPath)
+}
+
+func TestConvertFromNavCrossLinks(t *testing.T) {
+	dir, err := runNavConversion(t, `pages:
+  - title: "Shared & Base"
+    filename: base
+    schemas: [Metadata, Item]
+  - title: Widget
+    filename: widget
+    layer: 2
+    schemas: [Widget]
+`)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	for file, wants := range map[string][]string{
+		"base.md": {
+			"Referenced by</span>\n<div class=\"type-list\">\n<a class=\"type-link\" href=\"widget#widget\">Widget</a>\n</div>",
+			`one \| two`,
+		},
+		"widget.md": {
+			`href="../model/05.2-Layer-2.html">Layer 2</a>`,
+			"| `metadata` <span class=\"req\">required</span> | [Metadata](base#metadata) | Shared fields |",
+		},
+		"typeindex.md": {
+			`<a href="base.html">Shared &amp; Base</a>`,
+			`href="widget.html#widget">Widget</a>`,
+		},
+	} {
+		data, err := os.ReadFile(filepath.Join(dir, file))
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, want := range wants {
+			if !strings.Contains(string(data), want) {
+				t.Errorf("%s missing %q:\n%s", file, want, data)
+			}
+		}
+		for _, internal := range []string{"_Internal", "_unique"} {
+			if strings.Contains(string(data), internal) {
+				t.Errorf("%s leaks CUE-internal name %q", file, internal)
+			}
+		}
+	}
+
+	// Metadata's inline use and Item's array use are both Widget; Item's
+	// self-reference must not add another link.
+	base, err := os.ReadFile(filepath.Join(dir, "base.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := strings.Count(string(base), `href="widget#widget"`); got != 2 {
+		t.Errorf("Widget backlinks = %d, want 2", got)
+	}
+	if strings.Contains(string(base), `href="base#item"`) {
+		t.Error("Item lists itself under Referenced by")
+	}
+}
+
+func TestConvertFromNavRejectsUnlistedSchema(t *testing.T) {
+	_, err := runNavConversion(t, `pages:
+  - title: Base
+    filename: base
+    schemas: [Metadata, Item]
+`)
+	if err == nil || !strings.Contains(err.Error(), "Widget") {
+		t.Fatalf("error = %v, want one naming the unlisted Widget schema", err)
+	}
+	if strings.Contains(err.Error(), "_Internal") {
+		t.Errorf("CUE-internal schema reported as missing: %v", err)
 	}
 }
