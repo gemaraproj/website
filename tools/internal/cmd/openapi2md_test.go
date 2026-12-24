@@ -319,3 +319,115 @@ pages:
 		t.Errorf("nav parsed incorrectly: %+v", nav)
 	}
 }
+
+const navTestSpec = `components:
+  schemas:
+    Metadata:
+      type: object
+      description: Shared fields
+      properties:
+        id: {type: string}
+    Item:
+      type: object
+      properties:
+        parent: {$ref: "#/components/schemas/Item"}
+        note: {type: string, description: "one | two"}
+        _unique: {type: string}
+    Widget:
+      type: object
+      required: [metadata]
+      properties:
+        metadata: {type: object}
+        items:
+          type: array
+          items: {$ref: "#/components/schemas/Item"}
+    _Internal:
+      type: object
+      properties:
+        item: {$ref: "#/components/schemas/Item"}
+`
+
+func runNavConversion(t *testing.T, nav string) (string, error) {
+	t.Helper()
+	dir := t.TempDir()
+	specPath := filepath.Join(dir, "openapi.yaml")
+	navPath := filepath.Join(dir, "nav.yml")
+	for path, content := range map[string]string{specPath: navTestSpec, navPath: nav} {
+		if err := os.WriteFile(path, []byte(content), 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return dir, convertFromNav(specPath, dir, navPath)
+}
+
+func TestConvertFromNavCrossLinks(t *testing.T) {
+	dir, err := runNavConversion(t, `pages:
+  - title: "Shared & Base"
+    filename: base
+    schemas: [Metadata, Item]
+  - title: Widget
+    filename: widget
+    layer: 2
+    schemas: [Widget]
+`)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	for file, wants := range map[string][]string{
+		"base.md": {
+			`Referenced by</span> <a class="type-chip" href="widget#widget">Widget</a></p>`,
+			`one \| two`,
+		},
+		"widget.md": {
+			`href="../model/05.2-Layer-2.html">Layer 2</a>`,
+			"| `metadata` <span class=\"req\">required</span> | [Metadata](base#metadata) | Shared fields |",
+		},
+		"typeindex.md": {
+			`<a href="base.html">Shared &amp; Base</a>`,
+			`href="widget.html#widget">Widget</a>`,
+		},
+	} {
+		data, err := os.ReadFile(filepath.Join(dir, file))
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, want := range wants {
+			if !strings.Contains(string(data), want) {
+				t.Errorf("%s missing %q:\n%s", file, want, data)
+			}
+		}
+		for _, internal := range []string{"_Internal", "_unique"} {
+			if strings.Contains(string(data), internal) {
+				t.Errorf("%s leaks CUE-internal name %q", file, internal)
+			}
+		}
+	}
+
+	// Metadata's inline use and Item's array use are both Widget; Item's
+	// self-reference must not add a second chip.
+	base, err := os.ReadFile(filepath.Join(dir, "base.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := strings.Count(string(base), `href="widget#widget"`); got != 2 {
+		t.Errorf("Widget backlinks = %d, want 2", got)
+	}
+	if strings.Contains(string(base), `href="base#item"`) {
+		t.Error("Item lists itself under Referenced by")
+	}
+}
+
+func TestConvertFromNavRejectsUnlistedSchema(t *testing.T) {
+	_, err := runNavConversion(t, `pages:
+  - title: Base
+    filename: base
+    schemas: [Metadata, Item]
+`)
+	if err == nil || !strings.Contains(err.Error(), "Widget") {
+		t.Fatalf("error = %v, want one naming the unlisted Widget schema", err)
+	}
+	if strings.Contains(err.Error(), "_Internal") {
+		t.Errorf("CUE-internal schema reported as missing: %v", err)
+	}
+}
