@@ -139,7 +139,15 @@ mapping-references:
 
 **Check for imported threats first.** As with **[capabilities](../../model/02-definitions.html#capability)**, review the CCC Core catalog for threats linked to the capabilities you imported. If a threat fits your scope, import it. In this example, CCC Core defines **TH14** ("Older Resource Versions are Used") which is linked to **CP18**. It applies because mutable image tags let the tool resolve to a stale or compromised version.
 
-Imported threats and the capabilities you reference from the capability catalog share the single top-level `imports` list.
+Three separate lists do three different jobs here, and only one of them is required for a mapping to work.
+
+| List | What it does | When you need it |
+|------|--------------|------------------|
+| `metadata.mapping-references` | Declares each external document this artifact refers to, with its version and an optional URL | Whenever you import from it or map to it |
+| `imports` | Pulls named entries from a declared document into this artifact, so you reuse them instead of redefining them | Optional. Skip it if you only relate your own entries to external ones |
+| `capabilities` and `vectors` on a threat | States that this threat exercises specific entries in a declared document | `capabilities` is required on every threat |
+
+Mapping to an external entry through `capabilities` does not also require importing it. The schema's own `good-threat-catalog.yaml` fixture declares two mapping references, uses no `imports` at all, and maps its threats straight to the external entries. Import only the entries you want to treat as entries of this catalog.
 
 **Example (YAML)**: `imports` on the threat catalog:
 
@@ -294,7 +302,7 @@ threats:
           - reference-id: SEC.SLAM.CM.CAP01
 ```
 
-For a longer example with more CCC imports and additional threats, see [capabilities.yaml](capabilities.yaml) and [threat-catalog.yaml](threat-catalog.yaml).
+For a longer example, see [capabilities.yaml](capabilities.yaml) (two scope-specific capabilities and no `imports`, because it reuses nothing from CCC Core) and [threat-catalog.yaml](threat-catalog.yaml) (five threats, plus `imports` for the CCC Core entries it reuses).
 
 **Validation commands:**
 
@@ -304,7 +312,13 @@ cue vet -c -d '#CapabilityCatalog' github.com/gemaraproj/gemara@v1.6.0 your-capa
 cue vet -c -d '#ThreatCatalog' github.com/gemaraproj/gemara@v1.6.0 your-threat-catalog.yaml
 ```
 
+Without Go installed, download the standalone `cue` binary for your platform from the [CUE v0.15.4 release](https://github.com/cue-lang/cue/releases/tag/v0.15.4) instead. The commands above are unchanged; only the install step differs.
+
+The two `your-` file names stand for the files you wrote. To validate the companion files in this directory as they are, pass `capabilities.yaml` and `threat-catalog.yaml` instead.
+
 No output means the artifact is valid. Swap `@v1.6.0` for `@latest` to validate against the newest published schema.
+
+`cue vet` checks each document against the schema, not against the other documents. A `reference-id` that no `mapping-references` entry declares, and an entry id that does not exist in the referenced catalog, both pass today. Check those by hand until [gemaraproj/gemara#584](https://github.com/gemaraproj/gemara/issues/584) lands.
 
 ## What's Next
 
