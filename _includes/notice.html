@@ -1,0 +1,23 @@
+{%- comment -%} Disappears when 2026-debrief.md is deleted. {%- endcomment -%}
+{%- assign review = site.pages | where: "name", "2026-debrief.md" | first -%}
+{%- if review and review.url != page.url %}
+<aside class="notice" id="notice" data-key="gemara-notice-2026-debrief" aria-label="Announcement" hidden>
+  <a href="{{ review.url | remove: '.html' | relative_url }}">Read our 2026 year in review</a>
+  <button type="button" aria-label="Dismiss announcement"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+</aside>
+<script>
+  // Stays hidden once dismissed or followed.
+  (function() {
+    const notice = document.getElementById('notice');
+    let seen = null;
+    try { seen = localStorage.getItem(notice.dataset.key); } catch (e) {}
+    notice.hidden = !!seen;
+    notice.querySelectorAll('a, button').forEach(function(el) {
+      el.addEventListener('click', function() {
+        notice.hidden = true;
+        try { localStorage.setItem(notice.dataset.key, '1'); } catch (e) {}
+      });
+    });
+  })();
+</script>
+{%- endif %}
