@@ -19,7 +19,9 @@ In 2026, Gemara reached version 1.0, giving tools and other projects a stable fo
 
 At the start of the year, Gemara had schemas for guidance, threats, controls, policy and evaluations. Now it also covers attack methods, risk catalogs, enforcement and audits. There’s a format for mapping one framework to another as well.
 
-That means one connected trail can run from a principle all the way to an audit result, with each step pointing back to the one before. The newer schemas are still settling, and stabilizing more of them is a proposed priority for next year.
+That means one connected trail can run from a principle all the way to an audit result, with each step pointing back to the one before.
+
+This year we stabilized the schemas for Layer 2 (threats and controls) and Layer 5 (evaluations). The rest are still experimental while people try them out and tell us what needs to change. We’re getting a lot more of that feedback now, and it’s making the schemas better.
 
 The stable schemas get extra protection. Since April, an automatic check has flagged changes that would stop existing files from working.
 
@@ -44,13 +46,13 @@ More than 50 people contributed across the project’s repositories this year.
 
 Gemara is at the heart of an ecosystem of projects that are maintained together.
 
-**Gemara** provides the shared format for requirements and results. **Common Cloud Controls** uses it to describe what secure cloud services look like, and the **OSPS Baseline** uses it to do the same for open source projects. **Privateer** tests whether real systems measure up, and the ORBIT Working Group’s [OSPS Baseline scanner](https://github.com/ossf/pvtr-github-repo-scanner), built as a Privateer plugin, does that for GitHub repositories. You can read more in [our year in review for Common Cloud Controls](https://ccc.finos.org/blog/2026-in-review) and [our year in review for Privateer](https://privateerproj.com/2026-debrief/).
+**Gemara** provides the shared format for requirements and results. **Common Cloud Controls** uses it to describe what secure cloud services look like, and the **OSPS Baseline** uses it to do the same for open source projects. **Privateer** tests whether real systems measure up, and the ORBIT Working Group’s [OSPS Baseline scanner](https://github.com/ossf/pvtr-github-repo-scanner), built as a Privateer plugin, does that for GitHub repositories. You can read more in our [year in review for Privateer](https://privateerproj.com/2026-debrief/).
 
 These projects share maintainers as well as a format, so what we learn in one quickly reaches the others.
 
 ## What’s next
 
-The community is discussing priorities for 2027 now. The [draft roadmap](https://github.com/gemaraproj/website/pull/63) proposes stabilizing more of the schemas, growing `grcli`, and writing down what good Gemara looks like, not only what’s valid.
+The community is discussing priorities for 2027 now. The [draft roadmap](https://github.com/gemaraproj/website/pull/63) proposes stabilizing more of the schemas, growing `grcli`, and writing down what good Gemara looks like, not only what’s valid. Bigger changes now start as proposals in our new [enhancements repository](https://github.com/gemaraproj/enhancements), where anyone can comment or write one.
 
 If you’re new, come and find us in \#gemara on the OpenSSF Slack, or [on GitHub](https://github.com/gemaraproj).
 
