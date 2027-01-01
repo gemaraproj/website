@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Roadmap
-description: "Gemara's strategic priorities for 2026, planned tool specifications and completed milestones."
+description: "Gemara's proposed strategic priorities for 2027, planned tool specifications and completed milestones."
 redirect_from:
   - /specifications/
 ---
@@ -9,45 +9,43 @@ redirect_from:
 This document outlines the strategic priorities ("big rocks") for Gemara in 2027 and beyond. This roadmap is a living document and is subject to change based on community feedback and evolving industry requirements.
 These are high-level strategic initiatives, not actionable tasks. They represent major directions and aspirations for the project.
 
-These priorities build on the direction agreed upon in the Gemara Roadmapping 2026 Workshop, carrying forward the work still in progress and adding new areas of investment.
-We welcome input and participation in future roadmapping discussions—join our [biweekly meetings](https://github.com/gemaraproj/gemara/blob/main/README.md#contributing) to help shape the project's direction.
+These priorities are proposed for discussion at the 2027 roadmapping session. They build on the direction agreed at the Gemara Roadmapping 2026 Workshop.
+We welcome input and participation in future roadmapping discussions. Join our [biweekly meetings](https://github.com/gemaraproj/gemara/blob/main/README.md#contributing) to help shape the project's direction.
 
-**Live tracking:** Day-to-day progress against these priorities — including the issues, PRs, and discussions driving each one — is tracked on the [Gemara Roadmap project board](https://github.com/orgs/gemaraproj/projects/1). Browse it to see what's in flight, what's queued up, and where new contributors can plug in.
+**Live tracking:** Day-to-day progress against these priorities, including the issues, PRs, and discussions driving each one, is tracked on the [Gemara Roadmap project board](https://github.com/orgs/gemaraproj/projects/1). Browse it to see what's in flight, what's queued up, and where new contributors can plug in.
 
 ## 2027 Goal
 
-Make Gemara practical to author, validate, and exchange, on top of the stable foundation built in 2026: tooling that behaves the same everywhere, a reference CLI, and AI help that produces idiomatic artifacts.
+Stabilize the schemas that are still experimental, starting with the guidance and policy layers (Layers 1 and 3), and make Gemara practical to write, check and exchange.
 
 ### Strategic Priorities
 
-* **Stabilize Schemas** (continued): Promote Policy ([#529](https://github.com/gemaraproj/gemara/issues/529)), MappingDocument ([#610](https://github.com/gemaraproj/gemara/issues/610)), and GuidanceCatalog ([#611](https://github.com/gemaraproj/gemara/issues/611)) to stable, and resolve the known issues blocking RiskCatalog, EnforcementLog, and AuditLog. *Why: Adopters and SDKs can only promise stability as far as the schemas do.*
+The largest changes are written up as proposals in the [enhancements repository](https://github.com/gemaraproj/enhancements). The ones linked here are still open, so their designs may change.
 
-* **Mature SDKs** (continued): Publish [tool specifications](./specifications/) that define how implementations resolve, validate, and exchange Gemara artifacts, and bring the Go, Python, and React SDKs into conformance. *Why: A written contract keeps SDKs in different languages consistent and lets third-party tools interoperate.*
+* **Stabilize Schemas**: Promote GuidanceCatalog ([#611](https://github.com/gemaraproj/gemara/issues/611)), Policy ([#529](https://github.com/gemaraproj/gemara/issues/529)) and MappingDocument ([#610](https://github.com/gemaraproj/gemara/issues/610)) to stable, and resolve the known issues blocking RiskCatalog, EnforcementLog and AuditLog. Three pieces of design work come first:
+  * **Cross-artifact integrity** ([proposal 0009](https://github.com/gemaraproj/enhancements/pull/10)): define what a reference from one artifact to another must resolve to, so that tools can catch broken ones.
+  * **Applicability and selection** ([proposal 0008](https://github.com/gemaraproj/enhancements/pull/12)): define how a Policy states what it covers and selects the requirements that apply.
+  * **Risk assessment** ([proposal 0003](https://github.com/gemaraproj/enhancements/pull/15)): connect risks to the assets they affect, the controls that treat them and the risk that remains.
 
-* **Invest in grcli**: Grow [`grcli`](https://github.com/gemaraproj/grcli) into the reference command-line tool for validating, packaging, signing, publishing, and verifying Gemara artifacts. *Why: One tool for the full artifact lifecycle lowers the barrier for authors and CI pipelines, and puts the tool specifications to work.*
+  *Why: Adopters and SDKs can only promise stability as far as the schemas do, and these changes are much harder to make once a schema is stable.*
 
-* **Define Idiomatic Gemara**: Document the conventions for modeling artifacts well, beyond what the schemas enforce, and create AI skills that apply them. *Why: Schemas say what is valid, not what is good. Consistent artifacts are easier to map, compare, and reuse.*
+* **Simplify Tooling Around grcli** ([proposal 0004](https://github.com/gemaraproj/enhancements/pull/14)): Focus [`grcli`](https://github.com/gemaraproj/grcli) on building, publishing and auditing Gemara artifacts with any OCI registry, and fold the [MCP server](https://github.com/gemaraproj/gemara-mcp) into it. Keep authoring guidance in Gemara's [AI skills](https://github.com/gemaraproj/gemara-ai). *Why: Several tools do the same work today and can disagree about the same artifact. Fewer tools give authors one answer and are easier to maintain.*
 
-* **Grow AI Skills, Keep MCP Lean**: Move authoring prompts into Gemara's [AI skills](https://github.com/gemaraproj/gemara-ai) and grow their compatibility with `grcli` and the [MCP server](https://github.com/gemaraproj/gemara-mcp). Keep the MCP server focused on serving Gemara's overview, schemas, and lexicon as resources and on validating artifacts. *Why: Skills carry workflow guidance to any agent, while a focused MCP server gives models current, versioned reference material and stays easy to maintain.*
+* **Dogfood Gemara**: Use Gemara artifacts and tooling to run the project's own governance, and write down the conventions that work as idiomatic Gemara. Check those conventions against what adopters do, publish the artifacts as reference examples, and build the conventions into the AI skills. *Why: Schemas say what is valid, not what is good. Using our own model shows us the difference, and finds gaps before adopters do.*
 
-* **Dogfood Gemara**: Use Gemara artifacts and tooling to run the project's own governance, and publish the results as reference examples. *Why: Using our own model finds gaps before adopters do, and gives newcomers real examples to learn from.*
+* **Mature SDKs**: Publish the tool specifications planned below, and bring the Go, Python and React SDKs into line with them. *Why: A written contract keeps SDKs in different languages consistent and lets third-party tools interoperate.*
 
 ## Planned Specifications
 
 Tool specifications will define how tools and SDKs that implement Gemara must ingest, resolve and exchange artifacts, so that independent implementations reach the same results from the same inputs. None has been published yet. The first one planned is:
 
-* **Requirements Resolution**: how a Gemara Policy resolves its imported Guidance and Control Catalogs, applies assessment-requirement modifications (`Add`, `Modify`, `Remove`, `Replace`, `Override`), and produces the set of effective requirements.
+* **Requirements Resolution**: how a Gemara Policy resolves its imported Guidance and Control Catalogs, applies the Policy's constraints and exclusions, and produces the set of effective requirements.
 
 ## Completed Milestones
 
 ### 2026
 
-* Published the Gemara model whitepaper as [The Model](./model/)
-* Contributed Gemara definitions to the OpenSSF Glossary
-* Launched [`awesome-gemara`](https://github.com/gemaraproj/awesome-gemara) to centralize community resources
-* Expanded the SDKs to Python and React alongside Go
-* Released the Gemara MCP server
-* Started the [tool specifications](./specifications/)
+See [Gemara: 2026 in review](./2026-debrief).
 
 ### 2025
 
