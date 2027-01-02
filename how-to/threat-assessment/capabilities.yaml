@@ -1,5 +1,8 @@
 # Scope-specific capabilities for SEC.SLAM.CM (CapabilityCatalog).
 # Referenced from threat-catalog.yaml via mapping-references id SEC.SLAM.CM.CAP.
+# No `imports` here on purpose: this catalog defines only its own capabilities and
+# reuses nothing from CCC Core, so it needs no mapping-references either. Compare
+# threat-catalog.yaml, which does import the CCC Core entries it reuses.
 # See the threat assessment how-to guide (how-to/threat-assessment/).
 
 title: Container Management Tool Security Capability Catalog
