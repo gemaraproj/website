@@ -30,6 +30,36 @@ In technical terms:
 
 This exercise produces a mapping document that downstream tools and policies can use to understand how two artifacts align.
 
+## Mapping relationships: a pocket guide
+
+Read each relationship from **source to target**. Imagine three towns sharing a bridge, each with its own safety rulebook. One rulebook might protect boats, another pedestrians, and another wagons. The same bridge must be checked against all applicable rules.
+
+| Relationship | Meaning |
+| --- | --- |
+| `equivalent` | Both express the same intent. A deck must hold 40 full carts → the span must hold 40 laden wagons, assuming the same load and test conditions. |
+| `subsumes` | The source covers the target's entire scope and more. Rails must be 1.2 m high with gaps no wider than 10 cm → rails must be 1.2 m high. |
+| `subsumed-by` (not in v1.6.0) | The target covers the source's entire scope and more. Rails must be 1.2 m high → rails must be 1.2 m high with gaps no wider than 10 cm. |
+| `implements` | The source fulfils the target's objective. Light the path at night → allow pedestrians to see where they step at night. |
+| `implemented-by` | The target fulfils the source's objective. Allow pedestrians to see where they step at night → light the path at night. |
+| `supports` | The source contributes to the target but does not fully satisfy it. Read the wind gauge every hour → close the gate when winds exceed 60 km/h. |
+| `supported-by` | The target contributes to the source but does not fully satisfy it. Close the gate when winds exceed 60 km/h → read the wind gauge every hour. |
+| `relates-to` | The entries are related, but the nature of the relationship is unspecified. Limit the total weight of carts on the bridge → inspect the deck for cracks each week. Both address structural safety, but neither rule establishes that the other is satisfied. |
+| `no-match` | The source has no counterpart in the target artifact. Remove sea salt from the cables each month → no corresponding rule in a landlocked town's rulebook. Omit `targets`. |
+
+The eight released relationship types are defined in [Gemara v1.6.0](https://github.com/gemaraproj/gemara/blob/v1.6.0/mappingdocument.cue). The reverse of `subsumes`, `subsumed-by`, is defined on [the main branch](https://github.com/gemaraproj/gemara/blob/main/mappingdocument.cue) but is not accepted by v1.6.0. When targeting v1.6.0, express the reverse relationship using `subsumes` in a separate Mapping Document. Swap the `source-reference` and `target-reference`, and swap which entry is the source and which is the target.
+
+### The trap of syntactic mappings
+
+Two requirements that use the same words do not necessarily have the same meaning. Boat lamps can be working while the pedestrian path is still dark. Likewise, a requirement to encrypt data at rest is not equivalent to one requiring encryption in transit. Read the full requirements, including what they protect and the conditions under which they apply, rather than matching titles or keywords.
+
+Before recording or relying on a mapping, ask three questions:
+
+1. **Meaning:** Do the source and target express the same intent, or is one broader or only supportive? Use `rationale` to explain why the chosen relationship fits.
+2. **Coverage:** What is still missing on the other side? `no-match` describes an unmatched source entry; check the full target catalog separately for uncovered requirements.
+3. **Evidence:** What evidence supports each assessment, and is it still current? Reuse evidence only where it addresses the relevant requirement; record each result on its own merits.
+
+A Mapping Document expresses a relationship between entries, not a finding that the underlying system complies. CUE validation checks the document against the schema; it does not verify that the author's mapping claims are true. A schema-valid mapping is not proof of compliance.
+
 ## Optional Workflow
 
 Complete the [Guidance Catalog Guide](../guidance-catalog/) and have a guidance catalog (e.g., [guidance-example.yaml](../guidance-catalog/guidance-example.yaml)) with `mapping-references` that include the target framework you want to map to (e.g., OWASP). You will reference that guidance catalog as the source and the external framework as the target.
